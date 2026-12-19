@@ -1,0 +1,41 @@
+# Local agent environment
+.agents/
+skills-lock.json
+
+# Secrets and credentials
+.env
+.env.*
+!.env.example
+!.env.template
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+credentials.json
+
+# Dependencies and build output
+node_modules/
+dist/
+build/
+coverage/
+.next/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local editor and operating-system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+
+graphify-out/
+.opencode/
+opencode.json
+THIRD_PARTY_NOTICES/
