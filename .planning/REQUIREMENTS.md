@@ -1,0 +1,77 @@
+# Requirements: MOTIF
+
+**Defined:** 2026-12-19
+**Core Value:** "Create systems. Experiment with possibilities. Discover outcomes you never explicitly designed." — experimentation, discovery, creativity and replayability.
+
+> Derived from the ingested repository documents. Repository-root `PROJECT.md`, `DECISIONS.md` and `ROADMAP.md` remain authoritative; `.planning/` must not override them. Requirement IDs match `.planning/intel/requirements.md`.
+
+## v1 Requirements
+
+### Product Identity & Scope
+
+- [ ] **REQ-product-identity**: MOTIF is a browser-based interactive 3D experimental game platform. Core philosophy: "Create systems. Experiment with possibilities. Discover outcomes you never explicitly designed." Experimentation, discovery, creativity and replayability are the product. Approachable to ordinary players; interesting to developers, designers and technically curious contributors; not a conventional browser arcade game. Distribution is open source under the MIT License (see LICENSE). *(Acceptance: absent in source.)*
+- [ ] **REQ-five-worlds-sequential**: One cohesive platform and repository (not five separate apps) presents five playable world categories on a main MOTIF screen: 01 EMERGENCE (active — the only approved implementation target), 02 SPATIAL, 03 ENVIRONMENT, 04 TOPOLOGY, 05 CONTROL. Unreleased worlds may show as unavailable / coming soon. Worlds 02–05 are research directions only and are not designed or implemented until World 01 passes its gates. **Acceptance:** Worlds 02–05 are not designed or implemented until World 01 passes its gates; unreleased worlds may show as unavailable / coming soon on the main screen.
+- [ ] **REQ-world01-emergence**: World 01 EMERGENCE: players construct systems from simple components and behavioural rules; components interact autonomously and may produce complex, surprising collective behaviour. "The player creates the conditions; the simulation produces the outcome." *(Acceptance: absent in source.)*
+
+### Technology & Delivery
+
+- [ ] **REQ-approved-stack**: The application technology consists exclusively of HTML5, React, React Three Fiber and Three.js. Not approved / not to introduce silently: Unity, Unreal, Godot, Babylon.js, Phaser, PlayCanvas, any other engine or frontend framework, backend, database, cloud infrastructure, physics engine, or third-party game service. Build tooling is a separate decision and does not grant permission to change the application stack. Any additional technology requires a written proposal (reason, alternatives, security implications, operational cost) and explicit owner approval. **Acceptance:** Any additional technology has a written proposal covering reason, alternatives, security implications and operational cost plus explicit owner approval; unapproved engines, frameworks, backends, databases, cloud infrastructure, physics engines and third-party services are excluded.
+- [ ] **REQ-browser-delivery-compatibility**: Runs entirely in the browser; no desktop client install. Desktop and mobile browser compatibility are product objectives. **Acceptance:** Compatibility claims require validation on real devices/browsers.
+
+### Originality, Open Source, Authority & Working Principles
+
+- [ ] **REQ-originality-prior-art**: Concept-level differentiation matters more than visuals/branding. Never claim a mechanic is unprecedented without evidence. Before approving a major mechanic: research existing browser/indie/game-jam/research/open-source implementations, identify overlaps, distinguish established mechanics from genuinely new combinations, document evidence and uncertainty. Prior-art leads include Artificial Life Lab and Tidepool; do not blindly copy their mechanics. **Acceptance:** A major mechanic is approved only after prior-art research documents existing implementations, overlaps, evidence and uncertainty.
+- [ ] **REQ-open-source-contributions**: External contributions, bug reports, world improvements, performance/compatibility work, documentation and ideas are welcome. Open source != unrestricted write access — contributions are reviewed and validated. Selecting the software license does not establish repository governance; contribution guidelines, templates, branch protection, review requirements, CI, vulnerability reporting, release management and maintainer responsibilities remain future work requiring explicit owner approval. **Acceptance:** Contributions are reviewed and validated (no unrestricted write access); governance items require explicit owner approval.
+- [ ] **REQ-owner-authority**: The project owner retains final authority over product direction, gameplay decisions, technology/architecture changes, major dependencies, security policy, deployments, releases and repository governance. Agents and contributors propose; the owner approves. Connected GitHub authentication is permission capability, not standing authorization — external/irreversible operations need explicit authorization per task. **Acceptance:** External/irreversible operations need explicit authorization per task; agents and contributors propose, the owner approves.
+- [ ] **REQ-working-principles**: Approved stack only; never build a future world early; no unnecessary abstractions/dependencies; preserve functioning systems; security in every significant decision; automated validation where practical; never hide failures or invent results; record decisions; proportion implementation to actual scope; escalate decisions needing approval; keep the contributor experience in mind. *(Acceptance: absent in source.)*
+
+### Security Assurance
+
+- [ ] **REQ-security-assurance**: Security is continuous, not a final phase (D8; root `ROADMAP.md` security gate). Within the release scope, security assurance covers: dependency and supply-chain review of everything shipped (including transitive dependencies and tooling); no secrets committed to the repository or its configuration; Content-Security-Policy (CSP) considered and applied for the deployed browser client; XSS/injection risk assessed for any user-influenced or persisted content (including retained discoveries); and minimal CI/GitHub permissions for any automation. No security control or audit may be reported as complete while areas remain unaudited (D7). **Acceptance:** Security-gate evidence for the release scope covers dependency/supply-chain review, no committed secrets, CSP and XSS/injection considerations, and minimal CI permissions; the repository contains no secrets; any unresolved or unaudited security area is reported as partial, blocked, not started or requires approval rather than claimed as complete. **Mapped to Phase 4** (Validation, Browser Compatibility & Security Assurance).
+
+## v2 Requirements
+
+Deferred to future release. Tracked but not in current roadmap.
+
+- **None yet.** Worlds 02–05 (SPATIAL, ENVIRONMENT, TOPOLOGY, CONTROL) remain research directions only and are gated behind World 01 passing its design, implementation, testing, security and release gates (D4). They are not approved requirements and will not be elaborated until then.
+
+## Out of Scope
+
+Explicitly excluded. Documented to prevent scope creep.
+
+| Feature | Reason |
+|---------|--------|
+| Worlds 02–05 design or implementation | D4: research directions only; no world starts until World 01 passes all gates |
+| Other engines/frameworks (Unity, Unreal, Godot, Babylon.js, Phaser, PlayCanvas, …) | D2: exclusive approved stack |
+| Backend, database, cloud infrastructure, physics engine, third-party game service | D3: not approved; requires written proposal + owner approval |
+| Desktop client install | D3: browser-only delivery |
+| Multiplayer, leaderboards, cloud accounts, cross-device sync | Not in initial scope; requires new infrastructure + security review |
+| Provisional World 01 research direction (C5+C2, Free Experiment/Challenges modes, resilience/stability/recovery theme, ~3 object types first-release shape) | Provisional, unvalidated research recommendations — not approved requirements; owner must approve via World 01 design specification |
+| Unprecedented-mechanic claims without prior-art evidence | Root PROJECT.md § Originality; PRIOR_ART_REGISTER.md bans |
+| Unapproved build tooling, hosting/deployment choices, repository governance | Root DECISIONS.md unresolved items; each requires explicit owner approval |
+
+## Traceability
+
+Which phases cover which requirements. Updated during roadmap creation.
+
+| Requirement | Phase | Status |
+|-------------|-------|--------|
+| REQ-originality-prior-art | Phase 1 | Pending |
+| REQ-owner-authority | Phase 1 | Pending |
+| REQ-product-identity | Phase 2 | Pending |
+| REQ-five-worlds-sequential | Phase 2 | Pending |
+| REQ-approved-stack | Phase 2 | Pending |
+| REQ-working-principles | Phase 2 | Pending |
+| REQ-world01-emergence | Phase 3 | Pending |
+| REQ-browser-delivery-compatibility | Phase 4 | Pending |
+| REQ-security-assurance | Phase 4 | Pending |
+| REQ-open-source-contributions | Phase 5 | Pending |
+
+**Coverage:**
+- v1 requirements: 10 total
+- Mapped to phases: 10
+- Unmapped: 0 ✓
+
+---
+*Requirements defined: 2026-12-19*
+*Last updated: 2026-12-19 — added REQ-security-assurance (Phase 4) and corrected D1 repository wording*

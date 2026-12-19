@@ -1,0 +1,28 @@
+docs:
+  - path: DECISIONS.md
+    type: ADR
+    precedence: 0
+  - path: PROJECT.md
+    type: PRD
+    precedence: 1
+  - path: ROADMAP.md
+    type: SPEC
+    precedence: 2
+  - path: AGENTS.md
+    type: DOC
+    precedence: 3
+  - path: ENVIRONMENT.md
+    type: DOC
+    precedence: 3
+  - path: research/emergence/EMERGENCE_RESEARCH.md
+    type: DOC
+    precedence: 4
+  - path: research/emergence/CONCEPT_EVALUATION.md
+    type: DOC
+    precedence: 4
+  - path: research/emergence/PRIOR_ART_REGISTER.md
+    type: DOC
+    precedence: 4
+  - path: research/emergence/RESEARCH_SOURCES.md
+    type: DOC
+    precedence: 4

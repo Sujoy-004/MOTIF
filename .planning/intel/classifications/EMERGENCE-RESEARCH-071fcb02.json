@@ -1,0 +1,41 @@
+{
+  "source_path": "C:\\Users\\KIIT\\Documents\\projects\\MOTIF\\research\\emergence\\EMERGENCE_RESEARCH.md",
+  "type": "DOC",
+  "confidence": "high",
+  "manifest_override": true,
+  "title": "MOTIF World 01 — Emergence Research",
+  "summary": "Provisional World 01 emergence research synthesis covering mechanics, failure modes, control philosophy, game shape, stack feasibility, and market context.",
+  "scope": [
+    "World 01 Emergence",
+    "emergence mechanics",
+    "Boids",
+    "Vicsek model",
+    "Particle Life",
+    "stigmergy",
+    "keystone / trophic cascade",
+    "obligate mutualism chains",
+    "carrying-capacity overshoot",
+    "designate-don't-puppet control philosophy",
+    "interaction matrix",
+    "resilience",
+    "free experiment mode",
+    "structured challenges",
+    "onboarding by discovery",
+    "accessibility constraints",
+    "React Three Fiber",
+    "Three.js",
+    "fixed-timestep simulation",
+    "adaptive quality",
+    "market / audience"
+  ],
+  "cross_refs": [
+    "RESEARCH_SOURCES.md",
+    "PRIOR_ART_REGISTER.md",
+    "ENVIRONMENT.md",
+    "PROJECT.md",
+    "ROADMAP.md"
+  ],
+  "locked": false,
+  "precedence": 4,
+  "notes": ""
+}

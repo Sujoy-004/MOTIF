@@ -1,0 +1,105 @@
+---
+artifact: verification-corrections-2026-12-19
+date: 2026-12-19
+---
+
+# Verification Corrections — 2026-12-19
+
+## PC-1: Shiung & Hou DOI 10.1145/3681756.3697898
+
+**Original record:** EMERGENCE_RESEARCH.md:21-23; PRIOR_ART_REGISTER.md:13 cite DOI 10.1145/3681756.3697898 as "Particle Life (Shiung & Hou 2024)" origin
+
+**Corrected finding:** Shiung & Hou, "A Sentient Space Using Light Sensing with Particle Life", SIGGRAPH Asia 2024 Posters, pp. 1–2, DOI 10.1145/3681756.3697898, published 2024-12-02. Abstract describes a lightweight real-time interactive projection system that utilizes Particle Life algorithms and grid computing to enable spatial awareness. **A short application paper, not the origin/definition paper for the N×N attraction/repulsion model.** Full text not fetched (dl.acm.org fetch failed; Semantic Scholar lists bronze PDF at ACM).
+
+**Evidence fetched 2026-12-19:** Crossref works API (`api.crossref.org/works/10.1145/3681756.3697898`); Semantic Scholar paper API (`api.semanticscholar.org/graph/v1/paper/DOI:10.1145/3681756.3697898`). Crossref: title "A Sentient Space Using Light Sensing with Particle Life"; authors Pan-Pan Shiung, June-Hao Hou; container "SIGGRAPH Asia 2024 Posters"; pages 1–2; publisher ACM; published 2024-12-02. Semantic Scholar abstract: "lightweight real-time interactive projection system that utilizes Particle Life algorithms and grid computing to enable spatial awareness...".
+
+**Action:** Correct attribution in research corpus; cite only as application context. Do not use as mechanistic support beyond its abstract. Verified metadata only; full content unread.
+
+---
+
+## PC-2: Couzin et al. 2005 citation correction
+
+**Original record:** RESEARCH_SOURCES.md:41-43 "guessed PNAS DOI ... 404" / Couzin full citation unverified
+
+**Corrected finding:** Couzin, Krause, Franks, Levin, "Effective leadership and decision-making in animal groups on the move", *Nature* 433(7025):513–516 (Feb 2005), DOI 10.1038/nature03236.
+
+**Evidence fetched 2026-12-19:** Crossref works API 10.1038/nature03236: "Effective leadership and decision-making in animal groups on the move", *Nature* 433, issue 7025, pp. 513–516 (Feb 2005); authors Iain D. Couzin, Jens Krause, Nigel R. Franks, Simon A. Levin; DOI 10.1038/nature03236.
+
+**Action:** Record correct Nature citation/DOI. Do NOT cite as PNAS. Conceptual background (leaders-without-leaders); not a mechanic claim.
+
+---
+
+## PC-3: Sebastian Lague Particle Life project
+
+**Original record:** PRIOR_ART_REGISTER.md:16 Lague "Reported only"
+
+**Corrected finding:** Unverified: no matching public repo located per D-05; GitHub API query of public repos for user `sebastianlague` returned an empty list on 2026-12-19 (observation, not proof of non-existence). Exclude from supporting evidence.
+
+**Evidence fetched 2026-12-19:** GitHub REST API query user `sebastianlague` on 2026-12-19 returned empty list of public repos. Observation: no matching public repo located.
+
+**Action:** Mark Unverified; exclude from supporting evidence until matching repo found.
+
+---
+
+## PC-4: Artificial Life Lab description
+
+**Earlier description risk:** Artificial Life Lab described as a "browser game / live lab"
+
+**Corrected finding:** Artificial Life Lab is Envirtech's Second Life virtual lab ("You can find us in Second Life © Envirtech Island"), page © 2011, Wayback capture 2016-10-10; Virtual Triops with proximity sensors, neural network, genotype/breeding. Not a browser game; live availability unconfirmed.
+
+**Evidence fetched 2026-12-19:** Wayback Machine capture 2016-10-10024824: "You can find us in Second Life © Envirtech Island"; page © 2011, Virtual Triops with proximity sensors, neural network, genotype/breeding. Not a browser game; live availability unconfirmed.
+
+**Action:** Correct description. Keep as contextual reference only; not a browser game or evidence for MOTIF mechanics.
+
+---
+
+## PC-5: Tidepool prior-art entry
+
+**Earlier description:** Tidepool prior-art entry with unspecified verification status
+
+**Corrected finding:** mchiver itch.io store listing: browser "living shore" (kelp, plankton, schooling fish, sculpins, crabs); store claims complete determinism by seed, `F` fork with one-cell change + drift counter, click/keys 1–7 to drop, word-as-seed, "A world is its URL"; desktop mouse preferred; AI-assisted code/text disclosure. **Behavioural claims NOT independently play-tested.**
+
+**Evidence fetched 2026-12-19:** https://mchiver.itch.io/tidepool fetched 2026-12-19. Store page text recorded.
+
+**Action:** Mark Verified store-page only; hands-on pending (D-04). Behavioural claims remain store-page level; not hands-on tested.
+
+---
+
+## PC-6: Powder Game timing / From Dust specifics
+
+**Earlier risk:** Powder Game poke-to-consequence timing and From Dust specifics cited as evidence
+
+**Corrected finding:** Powder Game poke-to-consequence timing unmeasured; From Dust specifics unconfirmed — not evidence.
+
+**Evidence fetched 2026-12-19:** D-05; prior-art register
+
+**Action:** Demote to non-evidence / Reported context only. Not usable as mechanistic support.
+
+---
+
+## PC-7: SimLife / Eco / Niche
+
+**Original record:** SimLife / Eco (game) / Niche
+
+**Corrected finding:** Remain Unverified leads; do not cite as evidence.
+
+**Evidence fetched 2026-12-19:** D-05
+
+**Action:** Keep Unverified. Do not cite as evidence for MOTIF World 01 mechanics.
+
+---
+
+## PC-8: hunar4321 label correction
+
+**Earlier label:** hunar4321 "(Unity) ... stars/licence UNVERIFIED"
+
+**Corrected finding:** GitHub API: `hunar4321/particle-life`, MIT, created 2022-08-10T07:28:09Z, 3,386 stars / 345 forks on 2026-12-19, language HTML; README lists 2D and 3D browser demos, C++/JavaScript/Python sources, says inspired by Jeffrey Ventrella's Clusters, notes four particle types fixed, TODO save/load. **No evidence it is a Unity project** — correct that label.
+
+**Evidence fetched 2026-12-19:** GitHub REST API `api.github.com/repos/hunar4321/particle-life` and raw README (`raw.githubusercontent.com/hunar4321/particle-life/main/README.md`): MIT; created 2022-08-10T07:28:09Z; pushed_at 2024-08-29; 3,386 stars, 345 forks (2026-12-19); language HTML; README lists 2D demo and 3D demo; "simulate primitive Artificial Life using simple rules of attraction or repulsion among atom-like particles"; inspired by Jeffrey Ventrella's Clusters; says "currently it is fixed to four particle types" in TODOs; TODO add ability to save/load parameters.
+
+**Action:** Update entry to Verified task metadata; still a simulation demo, not a structured game. Correct the Unity label to MIT/HTML.
+
+---
+**Verification date:** 2026-12-19
+**Source:** Primary metadata fetched via Crossref works API, Semantic Scholar paper API, GitHub REST API, Wayback Machine
+**Note:** Web search unavailable (HTTP 402 observed via the web-search tool this session). Absence of web-search hits is not evidence of absence.

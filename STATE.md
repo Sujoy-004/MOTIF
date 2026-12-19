@@ -3,6 +3,7 @@
 Last verified: 2026-12-19
 
 ## Project
+
 MOTIF is an open-source, browser-only experimental 3D game platform with five sequential worlds:
 1. EMERGENCE
 2. SPATIAL
@@ -10,67 +11,56 @@ MOTIF is an open-source, browser-only experimental 3D game platform with five se
 4. TOPOLOGY
 5. CONTROL
 
-Current priority: World 1 — EMERGENCE.
+Current priority: World 01 — EMERGENCE.
 
-## Current project status
-- Context establishment, environment preparation, and Task 002 Emergence prior-art research completed.
-- Application implementation has not started.
-- The root audit found project documentation and research, but no application scaffold.
-- Existing research recommendation: C5 Keystone Cascade Designer combined with C2 Perturbation Engineer. PROVISIONAL; not an approved implementation specification.
-- Next milestone: review research and prepare an owner-approved World 01 design/spec. Implementation, deployment or release still requires explicit authorization.
+## Verified delivery status
+
+- Public repository: https://github.com/Sujoy-004/MOTIF
+- Default branch: `main`
+- Initial commit: `29a6b2b`
+- Four Emergence research documents are published.
+- Application implementation has not started. No playable build exists.
+- GSD planning is initialized in `.planning/` from 9 ingested documents (2026-12-19): PROJECT.md, REQUIREMENTS.md (10 v1 requirements, including REQ-security-assurance mapped to Phase 4), ROADMAP.md (5 phases), STATE.md, intel/, and INGEST-CONFLICTS.md (0 blockers, 0 warnings, 5 auto-resolved INFO). 10 locked decisions (D1–D10) recorded. No git commit has been made for the ingest or the post-ingestion consistency correction.
+
+## Research status
+
+The current provisional recommendation is C5 Keystone Cascade Designer combined with C2 Perturbation Engineer. This is not an approved game design or implementation specification.
+
+Next milestone: synthesize the existing research, assess originality, and prepare an owner-approved World 01 design specification.
 
 ## Non-negotiable architecture
+
 - HTML5
 - React
 - React Three Fiber
 - Three.js
 
-Browser-only. No Unity, Unreal, Godot, alternative game engine, backend, database, cloud dependency or third-party game service without explicit approval.
+Browser-only. No alternative engine, backend, database, cloud dependency, physics engine or third-party game service without explicit approval.
 
 ## Authority and source of truth
-- PROJECT.md: project purpose and requirements.
-- DECISIONS.md: approved architectural and product decisions.
-- ROADMAP.md: project phases and sequencing.
+
+- PROJECT.md: product identity and constraints.
+- DECISIONS.md: approved decisions and unresolved questions.
+- ROADMAP.md: release sequence and gates.
 - ENVIRONMENT.md: verified development environment.
-- research/: supporting research and evidence.
+- research/: supporting evidence.
 - AGENTS.md: agent operating instructions.
+- GSD `.planning/`: operational plans and execution state; it must not override root-level project decisions.
 
-If sources conflict, identify the conflict. Do not silently replace an approved decision with an inference or research recommendation.
+The owner retains product, architecture, scope, external-operation and release authority. Implementation requires explicit authorization.
 
-## Workflow
-- User retains architecture, scope, external-operation and release authority.
-- Local coding agents perform authorized implementation.
-- Work one step at a time.
-- Verify before proceeding.
-- Do not redesign or introduce technologies without approval.
-- No autonomous deployment or release.
+## Context and tooling
 
-## Context engineering workstream
-Six-step plan:
-1. Audit existing context — COMPLETE.
-2. Establish compact session bootstrap — IN PROGRESS.
-3. Configure optional local Graphify tooling (not versioned).
-4. Build a local structural knowledge graph.
-5. Establish incremental updates and graph-first retrieval.
-6. Validate context recovery in a fresh OpenCode session.
-
-Graphify documentation/media semantic extraction must not consume model tokens without explicit user approval. Prefer deterministic local AST extraction.
-
-## GSD status
-The root audit did not find a .planning directory. Do not invent existing GSD state or claim that GSD phases are initialized.
+- Six-step persistent-context setup completed and fresh-session recovery validated.
+- Graphify is optional local tooling. No graph exists yet; semantic extraction requires explicit approval.
+- GSD Core v1.25.0 installed in both OpenCode configuration locations; runtime identity verified.
+- GSD model profile must use `inherit` for the free OpenCode session. Do not use Anthropic model defaults.
+- GSD project settings live in `.planning/config.json` (`planning.commit_docs: false`, `workflow.text_mode: true`, `workflow.auto_advance: false`).
 
 ## Next authorized work
-Complete the six-step context engineering setup. Afterward, resume MOTIF planning. Obtain explicit approval before beginning implementation.
-## Context-engineering status — 2026-12-19
-- Steps 1–3 complete: audit, continuity documents, optional local Graphify setup; OpenCode integration is not versioned.
-- Step 4 assessed: graph generation deferred; zero eligible source-code files found.
-- Step 5: manual code-only graph refresh policy.
-- Step 6: fresh-session validation remains.
-- No semantic LLM extraction without explicit approval.
 
-## Six-step context setup — COMPLETE (2026-12-19)
-- Fresh-session validation passed using openrouter-free and deepseek-v4.1-flash-free.
-- STATE.md and HANDOVER.md were successfully recovered without a repository scan.
-- All six steps are complete. Initial graph generation remains intentionally deferred until source code exists.
-- Safe commands: graphify extract . --code-only; graphify update .
-- No semantic LLM extraction without explicit approval.
+1. Owner review of `.planning/INGEST-CONFLICTS.md`, `.planning/REQUIREMENTS.md`, `.planning/ROADMAP.md` and the synthesized intel under `.planning/intel/`.
+2. If approved, begin GSD planning with `/gsd-plan-phase 1` (World 01 Design & Originality Approval).
+3. Synthesize Emergence research and prepare the World 01 design specification for owner approval.
+4. Obtain explicit owner approval before implementation.
+5. Decide whether to commit the `.planning/` ingest output (`planning.commit_docs` is currently `false`).

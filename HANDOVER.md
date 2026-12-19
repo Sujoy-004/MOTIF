@@ -31,6 +31,21 @@ When meaningful work is completed:
 - Record new approved decisions in DECISIONS.md.
 - Avoid copying entire documents into handover notes.
 - Preserve unresolved questions explicitly.
+
+## Latest handover — Post-ingestion consistency correction (2026-12-19)
+- Corrected D1 repository wording (root `DECISIONS.md` + mirrors) to the published public repository https://github.com/Sujoy-004/MOTIF.
+- Removed contradictory "Locked … pending evaluation" outcomes in `.planning/PROJECT.md`; all ten locked decisions D1–D10 preserved unchanged in meaning.
+- Added `REQ-security-assurance` (dependency/supply-chain review, no secrets, CSP, XSS/injection, minimal CI permissions) to `.planning/REQUIREMENTS.md`, `.planning/PROJECT.md`, `.planning/intel/` and mapped it to Phase 4 in `.planning/ROADMAP.md`.
+- Clarified Phase 5: reviewed contributions are required, but unapproved governance controls are not represented as configured.
+- Five-phase roadmap structure, approved stack and provisional (unapproved) research status unchanged. No commit or push made.
+- Next actionable task: owner review of the corrected planning artifacts; if approved, run `/gsd-plan-phase 1` (World 01 Design & Originality Approval).
+
+## Previous handover — GSD ingest complete (2026-12-19)
+- Ingested 9 manifest docs into `.planning/`: 1 ADR (locked), 1 PRD, 1 SPEC, 6 DOC.
+- Written: `.planning/PROJECT.md`, `REQUIREMENTS.md` (9 v1 requirements), `ROADMAP.md` (5 phases, 9/9 coverage), `STATE.md`, `intel/` (decisions/requirements/constraints/context/SYNTHESIS), `INGEST-CONFLICTS.md` (0 blockers, 0 warnings, 5 auto-resolved INFO).
+- All provisional research recommendations remain unapproved; 10 locked decisions D1–D10 recorded.
+- No git commit was made (`planning.commit_docs: false`).
+- Next actionable task: owner review of the conflict report, requirements and roadmap; if approved, run `/gsd-plan-phase 1` (World 01 Design & Originality Approval).
 ## Graphify handover
 - Graphify is optional local tooling; its OpenCode integration is not tracked. Contributors do not need to install it.
 - No graph exists yet; the source-code scan found zero eligible files.

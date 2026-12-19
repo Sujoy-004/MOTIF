@@ -1,0 +1,27 @@
+{
+  "source_path": "C:\\Users\\KIIT\\Documents\\projects\\MOTIF\\research\\emergence\\RESEARCH_SOURCES.md",
+  "type": "DOC",
+  "confidence": "high",
+  "manifest_override": true,
+  "title": "MOTIF World 01 — Research Sources",
+  "summary": "Source log for World 01 prior-art research, grading citations as Verified, Reported, or Unverified with session verification method notes.",
+  "scope": [
+    "World 01 Emergence",
+    "prior-art research",
+    "source verification",
+    "WorldBox",
+    "The Powder Toy",
+    "Spore (2008)",
+    "Creatures (1996)",
+    "Rain World",
+    "Particle Life",
+    "research subagents t01-t10"
+  ],
+  "cross_refs": [
+    "CONCEPT_EVALUATION.md",
+    "ENVIRONMENT.md"
+  ],
+  "locked": false,
+  "precedence": 4,
+  "notes": "Type and precedence supplied by manifest (DOC, precedence 4); heuristic and content classification skipped."
+}

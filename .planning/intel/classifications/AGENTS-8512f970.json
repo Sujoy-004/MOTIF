@@ -1,0 +1,28 @@
+{
+  "source_path": "C:\\Users\\KIIT\\Documents\\projects\\MOTIF\\AGENTS.md",
+  "type": "DOC",
+  "confidence": "high",
+  "manifest_override": true,
+  "title": "MOTIF — agent instructions",
+  "summary": "Always-loaded agent entry point for MOTIF: authoritative doc index, hard constraints (stack, scope, authority, originality), working rules, current status, and session continuity guidance.",
+  "scope": [
+    "MOTIF agent instructions",
+    "stack constraints",
+    "World 01 Emergence scope",
+    "authority and authorization rules",
+    "session continuity",
+    "Graphify tooling"
+  ],
+  "cross_refs": [
+    "PROJECT.md",
+    "ROADMAP.md",
+    "DECISIONS.md",
+    "ENVIRONMENT.md",
+    "STATE.md",
+    "HANDOVER.md",
+    "graphify-out/graph.json"
+  ],
+  "locked": false,
+  "precedence": 3,
+  "notes": "Type and precedence set by manifest (MANIFEST_TYPE=DOC, MANIFEST_PRECEDENCE=3)."
+}

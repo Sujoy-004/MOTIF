@@ -1,0 +1,31 @@
+{
+  "source_path": "C:\\Users\\KIIT\\Documents\\projects\\MOTIF\\ENVIRONMENT.md",
+  "type": "DOC",
+  "confidence": "high",
+  "manifest_override": true,
+  "title": "MOTIF — development environment (Task 001B, verified 2026-12-15)",
+  "summary": "Records the verified local toolchain, pinned dependency baseline, browser-test setup, and offline-install procedure for MOTIF.",
+  "scope": [
+    "Node.js",
+    "npm",
+    "React",
+    "React-DOM",
+    "Three.js",
+    "React Three Fiber",
+    "TypeScript",
+    "Vite",
+    "Playwright Test",
+    "WebGL2",
+    "npm cache",
+    "offline install",
+    "Windows 11 toolchain"
+  ],
+  "cross_refs": [
+    "DECISIONS.md",
+    "ROADMAP.md",
+    "AGENTS.md"
+  ],
+  "locked": false,
+  "precedence": 3,
+  "notes": "Type declared by manifest (DOC); content is an environment/runbook record with no ADR/PRD/SPEC structure."
+}

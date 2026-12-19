@@ -1,0 +1,30 @@
+{
+  "source_path": "C:\\Users\\KIIT\\Documents\\projects\\MOTIF\\ROADMAP.md",
+  "type": "SPEC",
+  "confidence": "high",
+  "manifest_override": true,
+  "title": "MOTIF — Roadmap",
+  "summary": "Release sequence for five worlds with per-world gates, current phase, provisional World 01 shape, and future pipeline expectations.",
+  "scope": [
+    "release sequence",
+    "EMERGENCE (World 01)",
+    "SPATIAL (World 02)",
+    "ENVIRONMENT (World 03)",
+    "TOPOLOGY (World 04)",
+    "CONTROL (World 05)",
+    "design gate",
+    "implementation gate",
+    "testing gate",
+    "security gate",
+    "release gate",
+    "CI/CD pipeline expectations"
+  ],
+  "cross_refs": [
+    "PROJECT.md",
+    "DECISIONS.md",
+    "research/emergence/"
+  ],
+  "locked": false,
+  "precedence": 2,
+  "notes": "Type and precedence set from manifest (SPEC, precedence 2); heuristic and content classification skipped per process. Content is roadmap/gate planning prose rather than API/schema contracts."
+}

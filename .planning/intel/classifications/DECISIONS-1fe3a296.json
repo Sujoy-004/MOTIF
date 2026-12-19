@@ -1,0 +1,32 @@
+{
+  "source_path": "C:\\Users\\KIIT\\Documents\\projects\\MOTIF\\DECISIONS.md",
+  "type": "ADR",
+  "confidence": "high",
+  "manifest_override": true,
+  "title": "MOTIF — Decisions",
+  "summary": "Decision registry for MOTIF: ten approved decisions (stack, delivery, world sequence, governance, license), provisional assumptions, and open questions requiring owner approval.",
+  "scope": [
+    "project naming",
+    "application stack",
+    "browser-only delivery",
+    "five worlds release sequence",
+    "open-source governance",
+    "owner authority",
+    "honesty and reporting rules",
+    "security policy",
+    "MIT license",
+    "public GitHub repository",
+    "Emergence world scope",
+    "build tooling",
+    "hosting and deployment"
+  ],
+  "cross_refs": [
+    "PROJECT.md",
+    "ROADMAP.md",
+    "AGENTS.md",
+    "DECISIONS.md"
+  ],
+  "locked": true,
+  "precedence": 0,
+  "notes": "Type and precedence (0) declared by manifest. Content is a multi-decision registry rather than a single ADR: D1–D10 are recorded as approved with a Source column, while 'Provisional assumptions (NOT approved requirements)' and 'Unresolved / needs approval' sections are explicitly not approved — those items must not be extracted as locked decisions. No YAML frontmatter or literal 'Status: Accepted' field is present."
+}

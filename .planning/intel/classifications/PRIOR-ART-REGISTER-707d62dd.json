@@ -1,0 +1,24 @@
+{
+  "source_path": "C:\\Users\\KIIT\\Documents\\projects\\MOTIF\\research\\emergence\\PRIOR_ART_REGISTER.md",
+  "type": "DOC",
+  "confidence": "high",
+  "manifest_override": true,
+  "title": "MOTIF World 01 — Prior Art Register",
+  "summary": "Prior-art survey table for World 01 Emergence, recording overlapping works, lessons, verification status, and enforced originality-claim rules.",
+  "scope": [
+    "prior art",
+    "World 01 Emergence",
+    "Boids / Particle Life",
+    "WorldBox",
+    "The Powder Toy",
+    "Spore",
+    "Creatures",
+    "Rain World",
+    "discovery/comprehension games",
+    "originality claims"
+  ],
+  "cross_refs": [],
+  "locked": false,
+  "precedence": 4,
+  "notes": "Type taken from manifest (MANIFEST_TYPE: DOC). Content is prose/tabular research context with per-entry verification status; no decision record, requirement set, or implementation contract."
+}

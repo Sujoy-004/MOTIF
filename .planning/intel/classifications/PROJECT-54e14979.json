@@ -1,0 +1,26 @@
+{
+  "source_path": "C:\\Users\\KIIT\\Documents\\projects\\MOTIF\\PROJECT.md",
+  "type": "PRD",
+  "confidence": "high",
+  "manifest_override": true,
+  "title": "MOTIF — Project",
+  "summary": "Authoritative product description of MOTIF: identity, five worlds, approved browser stack, originality and authority rules.",
+  "scope": [
+    "MOTIF platform",
+    "five worlds (Emergence, Spatial, Environment, Topology, Control)",
+    "World 01 Emergence",
+    "Free Experiment and Challenges modes",
+    "approved technology stack (HTML5, React, React Three Fiber, Three.js)",
+    "browser distribution",
+    "MIT open-source license",
+    "project authority and governance"
+  ],
+  "cross_refs": [
+    "DECISIONS.md",
+    "ROADMAP.md",
+    "LICENSE"
+  ],
+  "locked": false,
+  "precedence": 1,
+  "notes": "Type and precedence declared by manifest (MANIFEST_TYPE=PRD, MANIFEST_PRECEDENCE=1); content signals also align (product scope, approved stack, non-goals), so no ambiguity resolved."
+}
