@@ -121,10 +121,41 @@ One 3D environment for World 01, browser-delivered on the approved stack: HTML5 
 
 ### 5.2 Object kinds
 
-- About three initial object kinds is a **provisional design cap**, not a permanently locked count (D-08). The exact kinds and roles are finalised in this specification on three grounds: clarity, systemic depth, and technical feasibility on the approved stack.
+- About three initial object kinds is a **provisional design cap**, not a permanently locked count (W01-D-08). The exact kinds and roles are **not finalised in this specification** — they remain an unresolved owner decision (W01-D-08; ROOT-D8 distinguishes root security decision from W01 kind-cap decision).
 - The purpose of the cap is to avoid a chaos-soup: too many kinds makes the relationship matrix illegible and the outcomes unattributable.
-- Every kind is encoded with **redundant shape, motion and texture cues**. Kind identity is never conveyed by colour alone (D-08; WCAG 2.2 SC 1.4.1 — see §11).
+- Every kind is encoded with **redundant shape, motion and texture cues**. Kind identity is never conveyed by colour alone (W01-D-08; WCAG 2.2 SC 1.4.1 — see §11).
 - Final parameter values for kinds are **not** specified here; they are implementation values constrained by the contract in §9.2.
+- **Unresolved owner decision**: the specific identity and number of object kinds must be determined by the owner. Three candidate sets are provided below for owner consideration, each PROPOSED and awaiting selection.
+
+#### Candidate object-kind/role sets (PROPOSED, awaiting owner selection)
+
+**Candidate A: Abstract behavioural kinds (3 kinds)**
+- Kind 1: *Seeking kind* — entities that move toward other entities they seek
+- Kind 2: *Fleeing kind* — entities that move away from other entities they flee
+- Kind 3: *Neutral kind* — entities that are neither sought nor fled by the matrix
+- **Rationale**: Minimal distinction that directly supports the C5 relationship-matrix authoring verb (D-01). Supports the "who seeks / flees / needs whom" dynamics. The fewest kinds, lowest cognitive load for matrix authoring.
+- **Systemic implication**: Limited expressive power — only seek/flee/neutral dynamics possible. May not support complex multi-relationship scenarios. Lowest implementation burden.
+- **Trade-off**: Simplicity vs. expressive range. Owner must decide if 3 behavioural roles are sufficient or if more kinds are needed.
+
+**Candidate B: Entity-type kinds (3 kinds)**
+- Kind 1: *Particle* — lightweight point-like entity with attraction/repulsion rules
+- Kind 2: *Aggregate* — cluster of particles that move together as a unit
+- Kind 3: *Environmental marker* — static entity that defines region boundaries or conditions
+- **Rationale**: Connects to prior-art hunar4321/particle-life (PA-08) and Tidepool seeded ecosystems. Supports both local rule dynamics and spatial region definition. Three kinds enable simple food-web-like interactions.
+- **Systemic implication**: Enables two-level dynamics: intra-kind particle behaviour + inter-kind aggregate relationships. Supports richer emergence than Candidate A but may produce more complex outcome space.
+- **W01 scope**: Particle behavior, aggregation rules, and environmental region definitions carry the W01 tag. W02 spatial continuity, W03 environmental control/shock/terrain, W04 dynamic connectivity, and W05 control/feedback/timing mechanics are excluded. C2 perturbations are limited to kind addition/removal or relationship changes within the matrix.
+- **Trade-off**: Richer dynamics vs. increased complexity. Owner must assess whether the added expressive power is worth the implementation complexity, within W01-boundary mechanics only.
+
+**Candidate C: Function-kind mapping (3 kinds)**
+- Kind 1: *Attractor* — entity that increases local density/correlation
+- Kind 2: *Repeller* — entity that decreases local density/correlation
+- Kind 3: *Modulator* — entity that alters rule parameters without moving (e.g., changes friction, randomization)
+- **Rationale**: Directly maps to the C2 perturbation direction (add/remove one kind or change one relationship W01-D-08). A 3-kind function map makes perturbations explicit: adding a Repeller kind, removing an Attractor kind, or changing a Modulator's parameter are all C2 perturbations.
+- **Systemic implication**: Perturbation semantics are built into the kind definition itself. Any C2 perturbation is immediately visible as a kind addition/removal/change. Supports D-15 world-ownership enforcement by making ownership tags part of kind identity.
+- **W01 scope**: Kind identities and perturbation semantics are within W01 ownership only. C2 perturbations are limited to adding/removing a kind or changing one relationship in the matrix. W02–W05 mechanic directions (spatial continuity, environmental control, dynamic connectivity, control relationships/feedback/timing) are excluded. Kind definitions must not imply environmental control or sharing mechanisms.
+- **Trade-off**: Kinds are semantically tied to perturbation operations, which may constrain future design changes. Owner must decide if built-in perturbation semantics are desirable or if kinds should be more neutrally defined, within W01 boundaries.
+
+**No candidate is approved or preferred.** All are labeled PROPOSED and awaiting owner selection. The owner may also reject all three and propose alternatives. The ~3-kind cap (W01-D-08) remains provisional in all cases.
 
 ### 5.3 Relationship-matrix rules and placement verbs
 
@@ -332,6 +363,38 @@ The four gates are defined in `ACCEPTANCE-GATES.md`, each with condition, observ
 - `HANDS-ON-REVIEW-LOG.md` records the D-04 protocol for Tidepool and the hunar4321 Particle Life 3D demonstration, with the limitation record for the session that has **not** been performed.
 - **The D-04 gate is NOT satisfied.** Recording a limitation does not complete D-04. Final design-spec approval is blocked until the owner either performs/authorizes the hands-on session or explicitly accepts the recorded limitation with initials and date in `OWNER-APPROVAL-RECORD.md`.
 - No behaviour is presented in this specification as hands-on tested.
+
+### 15.6 Emergence observation rubric (proposed)
+
+**Purpose:** This rubric proposes a method for evaluating whether a small initial-condition or rule change causes a genuine qualitative regime change rather than merely a change in intensity or appearance. This criterion (D-16, §12.1) requires that a reviewer can distinguish qualitatively different regimes through controlled observation.
+
+**Two qualitatively different system regimes:**
+1. **Regime S (stable/periodic):** The system settles into a stable pattern or periodic cycle. Observed behaviour: patterns repeat, no long-term drift, bounded state space. Example: particle system reaches equilibrium where attraction/repulsion forces balance.
+2. **Regime C (complex/aperiodic):** The system exhibits sustained complexity — non-repeating patterns, apparent chaos, or slow drift. Observed behaviour: patterns do not repeat over observation window, the system explores a noticeably larger set of configurations over the same window with no configuration repeating, and sensitive dependence on initial conditions.
+
+**Observable behaviour distinguishing Regime S from Regime C:**
+- **Pattern repetition:** In Regime S, the same configuration reappears within the observation window. In Regime C, no configuration repeats (or repeats only after a window far exceeding practical observation time).
+- **State‑space coverage:** In Regime S, the system's configuration remains within a bounded, repeating subset observable within the observation window. In Regime C, the system explores a noticeably larger set of configurations over the same window, with no configuration repeating. Both assessments are based on what is observable in practice, not on claims about the total extent of state space.
+- **Sensitivity to initial conditions:** In Regime S, small perturbations return the system to the same regime. In Regime C, small perturbations can push the system into the other regime (regime boundary).
+
+**How a reviewer determines qualitative change vs. intensity change:**
+- Run the system with condition C₀ (baseline) and record the regime (S or C).
+- Run the system with a documented small change ΔC (one authored relationship changed, one kind condition altered) and record the regime.
+- If the regime changes (S → C or C → S), the change is qualitative.
+- If the regime stays the same but the pattern, density, or speed changes, the change is quantitative/intensity‑only.
+- The key test: does the change flip the *kind* of behaviour, or just the *degree* of the same kind of behaviour?
+
+**Evaluation through controlled experiments and repeatable observations:**
+1. **Baseline experiment:** Record the regime with the initial authored relationship matrix and kind conditions. Repeat 3 times with the same seed to confirm reproducibility.
+2. **Perturbation experiment:** Apply exactly one documented small change (one relationship changed, or one kind condition parameter altered by a minimal amount). Record the regime. Repeat with the same perturbation to confirm consistency.
+3. **Regime boundary mapping:** Systematically vary the perturbation parameter from "minimal" to "maximal" in small steps, recording the regime at each step. The point where the regime flips is the boundary parameter value.
+4. **Cross-seed verification:** Perform the above experiments with at least 3 different seeds. If the regime flip occurs consistently across seeds, the criterion is validated (not a seed‑specific artifact).
+
+**Illustrative regime examples (proposals, not validated):**
+- *Regime S example:* A 3‑kind system where all pairs are set to neutral (neither seek nor flee). The system quickly settles into a static configuration. Changing one relationship from neutral to "seek" flips the system into Regime C (spiral patterns emerge).
+- *Regime C example:* A 3‑kind system with one Attractor and two Repellers (Candidate C from §5.2). The system exhibits sustained swirling patterns that never repeat. Changing the single Repeller to Neutral flips the system into Regime S (particles drift apart, static final state).
+
+**All above is PROPOSED and awaiting owner selection.** The emergence design gate (D-16, §12.1) requires that this observation rubric be approved by the owner before the design can move toward approval. Owner may accept, reject, or modify the rubric.
 
 ---
 
