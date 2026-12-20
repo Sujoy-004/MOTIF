@@ -20,9 +20,9 @@
 
 ### Originality, Open Source, Authority & Working Principles
 
-- [ ] **REQ-originality-prior-art**: Concept-level differentiation matters more than visuals/branding. Never claim a mechanic is unprecedented without evidence. Before approving a major mechanic: research existing browser/indie/game-jam/research/open-source implementations, identify overlaps, distinguish established mechanics from genuinely new combinations, document evidence and uncertainty. Prior-art leads include Artificial Life Lab and Tidepool; do not blindly copy their mechanics. **Acceptance:** A major mechanic is approved only after prior-art research documents existing implementations, overlaps, evidence and uncertainty.
+- [x] **REQ-originality-prior-art**: Concept-level differentiation matters more than visuals/branding. Never claim a mechanic is unprecedented without evidence. Before approving a major mechanic: research existing browser/indie/game-jam/research/open-source implementations, identify overlaps, distinguish established mechanics from genuinely new combinations, document evidence and uncertainty. Prior-art leads include Artificial Life Lab and Tidepool; do not blindly copy their mechanics. **Acceptance:** A major mechanic is approved only after prior-art research documents existing implementations, overlaps, evidence and uncertainty.
 - [ ] **REQ-open-source-contributions**: External contributions, bug reports, world improvements, performance/compatibility work, documentation and ideas are welcome. Open source != unrestricted write access — contributions are reviewed and validated. Selecting the software license does not establish repository governance; contribution guidelines, templates, branch protection, review requirements, CI, vulnerability reporting, release management and maintainer responsibilities remain future work requiring explicit owner approval. **Acceptance:** Contributions are reviewed and validated (no unrestricted write access); governance items require explicit owner approval.
-- [ ] **REQ-owner-authority**: The project owner retains final authority over product direction, gameplay decisions, technology/architecture changes, major dependencies, security policy, deployments, releases and repository governance. Agents and contributors propose; the owner approves. Connected GitHub authentication is permission capability, not standing authorization — external/irreversible operations need explicit authorization per task. **Acceptance:** External/irreversible operations need explicit authorization per task; agents and contributors propose, the owner approves.
+- [x] **REQ-owner-authority**: The project owner retains final authority over product direction, gameplay decisions, technology/architecture changes, major dependencies, security policy, deployments, releases and repository governance. Agents and contributors propose; the owner approves. Connected GitHub authentication is permission capability, not standing authorization — external/irreversible operations need explicit authorization per task. **Acceptance:** External/irreversible operations need explicit authorization per task; agents and contributors propose, the owner approves.
 - [ ] **REQ-working-principles**: Approved stack only; never build a future world early; no unnecessary abstractions/dependencies; preserve functioning systems; security in every significant decision; automated validation where practical; never hide failures or invent results; record decisions; proportion implementation to actual scope; escalate decisions needing approval; keep the contributor experience in mind. *(Acceptance: absent in source.)*
 
 ### Security Assurance
@@ -56,8 +56,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| REQ-originality-prior-art | Phase 1 | Pending |
-| REQ-owner-authority | Phase 1 | Pending |
+| REQ-originality-prior-art | Phase 1 | Complete |
+| REQ-owner-authority | Phase 1 | Complete |
 | REQ-product-identity | Phase 2 | Pending |
 | REQ-five-worlds-sequential | Phase 2 | Pending |
 | REQ-approved-stack | Phase 2 | Pending |
