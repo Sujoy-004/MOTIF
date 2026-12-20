@@ -1,4 +1,4 @@
-﻿# Roadmap: MOTIF
+# Roadmap: MOTIF
 
 ## Overview
 

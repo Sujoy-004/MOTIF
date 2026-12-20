@@ -1,4 +1,4 @@
-﻿---
+---
 gsd_state_version: "1.0"
 current_phase: 01
 current_phase_name: World 01 Design & Originality Approval
