@@ -1,6 +1,6 @@
 # MOTIF — Current State
 
-Last verified: 2026-12-19
+Last verified: 2026-12-20
 
 ## Project
 
@@ -18,15 +18,17 @@ Current priority: World 01 — EMERGENCE.
 - Public repository: https://github.com/Sujoy-004/MOTIF
 - Default branch: `main`
 - Initial commit: `29a6b2b`
+- `main` is ahead of `origin/main` by 16 commits (local only; no push has been authorized or made).
 - Four Emergence research documents are published.
-- Application implementation has not started. No playable build exists.
-- GSD planning is initialized in `.planning/` from 9 ingested documents (2026-12-19): PROJECT.md, REQUIREMENTS.md (10 v1 requirements, including REQ-security-assurance mapped to Phase 4), ROADMAP.md (5 phases), STATE.md, intel/, and INGEST-CONFLICTS.md (0 blockers, 0 warnings, 5 auto-resolved INFO). 10 locked decisions (D1–D10) recorded. No git commit has been made for the ingest or the post-ingestion consistency correction.
+- Application implementation has not started. No playable build exists. No package.json, node_modules or src exists.
+- **Phase 01 (World 01 Design & Originality Approval) execution is complete** (2026-12-20): all 5 GSD plans (01-01..01-05) executed and committed through `45d05de`. The design package exists as a **proposal**: `docs/world-01-emergence/DESIGN-SPEC.md` (16 sections, v2 with §5.2 candidate object-kind sets and §15.6 observation rubric), `ACCEPTANCE-GATES.md` (4 gates), `PRIOR-ART-ORIGINALITY-ASSESSMENT.md` (PA-01..PA-08 + PC-1..PC-8), `HANDS-ON-REVIEW-LOG.md` (protocol + limitation record), `OWNER-APPROVAL-RECORD.md` (17-row ledger, all Status cells `unset`). `01-VALIDATION-REPORT.md` re-verified 2026-12-20 15:05 IST: root-doc SHA-256 4/4 unchanged, D-01..D-17 traceability 17/17, REQ coverage 2/2, no implementation files.
+- **Design status: PROPOSED — NOT APPROVED.** Phase 1 stays open until the owner signs section 3 of `OWNER-APPROVAL-RECORD.md`.
 
 ## Research status
 
 The current provisional recommendation is C5 Keystone Cascade Designer combined with C2 Perturbation Engineer. This is not an approved game design or implementation specification.
 
-Next milestone: synthesize the existing research, assess originality, and prepare an owner-approved World 01 design specification.
+Research synthesis, prior-art/originality assessment and the design specification draft are complete (Phase 01, 2026-12-20). Next milestone: owner approval of the World 01 design specification via `OWNER-APPROVAL-RECORD.md`.
 
 ## Non-negotiable architecture
 
@@ -59,8 +61,7 @@ The owner retains product, architecture, scope, external-operation and release a
 
 ## Next authorized work
 
-1. Owner review of `.planning/INGEST-CONFLICTS.md`, `.planning/REQUIREMENTS.md`, `.planning/ROADMAP.md` and the synthesized intel under `.planning/intel/`.
-2. If approved, begin GSD planning with `/gsd-plan-phase 1` (World 01 Design & Originality Approval).
-3. Synthesize Emergence research and prepare the World 01 design specification for owner approval.
-4. Obtain explicit owner approval before implementation.
-5. Decide whether to commit the `.planning/` ingest output (`planning.commit_docs` is currently `false`).
+1. **Owner sign-off decisions** in `docs/world-01-emergence/OWNER-APPROVAL-RECORD.md`: D-04 hands-on waiver or session, D-05 corrections review, §5.2 object-kind candidate selection (W01-D-08: A/B/C or alternatives), §15.6 observation rubric (D-16), and the section-3 final sign-off (APPROVED / APPROVED WITH CONDITIONS / RETURN FOR CHOICES).
+2. Explicit owner authorization to push `main` (currently 16 commits ahead of `origin/main`) — nothing has been pushed.
+3. Only after design approval: begin Phase 2 (Platform Foundation & MOTIF Shell) with `/gsd-plan-phase 2`; the build-tooling choice is an owner decision before scaffolding.
+4. No agent-side Phase 1 work remains; do not start implementation before approval.
