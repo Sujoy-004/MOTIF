@@ -5,7 +5,22 @@ date: 2026-12-19
 
 # Verification Corrections — 2026-12-19
 
+## Correction ledger table
+
+| ID | Original record | Corrected finding (verified 2026-12-19) | Evidence source | Required action | D-05 status |
+|----|-----------------|------------------------------------------|-----------------|-----------------|-------------|
+| PC-1 | EMERGENCE_RESEARCH.md:21-23; PRIOR_ART_REGISTER.md:13 cite DOI 10.1145/3681756.3697898 as "Particle Life (Shiung & Hou 2024)" origin | Shiung & Hou, "A Sentient Space Using Light Sensing with Particle Life", SIGGRAPH Asia 2024 Posters, pp. 1–2, published 2024-12-02 — a short application poster paper, not the origin/definition paper for the N×N attraction/repulsion model; full text not fetched | Crossref works API; Semantic Scholar paper API (abstract) | Correct attribution; cite only as application context | Corrected |
+| PC-2 | RESEARCH_SOURCES.md:41-43 "guessed PNAS DOI ... 404" / Couzin citation unverified | Couzin, Krause, Franks, Levin, *Nature* 433(7025):513–516 (Feb 2005), DOI 10.1038/nature03236 (not PNAS) | Crossref works API | Record correct Nature citation/DOI; do not cite as PNAS | Corrected |
+| PC-3 | PRIOR_ART_REGISTER.md:16 Lague "Reported only" | Unverified: no matching public repo located; GitHub API public-repo list for user `sebastianlague` returned empty on 2026-12-19 (observation, not proof of non-existence) | GitHub REST API observation | Mark Unverified; exclude from supporting evidence | Excluded |
+| PC-4 | Earlier "browser game / live lab" description | Artificial Life Lab is Envirtech's *Second Life* virtual lab, page © 2011, Wayback capture 2016-10-10; not a browser game; live availability unconfirmed | Wayback Machine capture 2016-10-10 | Correct description; contextual reference only | Corrected |
+| PC-5 | Tidepool prior-art entry with unspecified verification status | mchiver itch.io store listing verified at page level only (seeded determinism claim, `F` fork + drift counter, click/keys 1–7, word-as-seed, "A world is its URL", desktop mouse preferred, AI-assistance disclosure); behavioural claims NOT independently play-tested | https://mchiver.itch.io/tidepool fetched 2026-12-19 | Mark Verified store-page only; hands-on pending (D-04); do not claim tested behaviour | Verified |
+| PC-6 | Powder Game timing / From Dust specifics cited as evidence | Powder Game poke-to-consequence timing unmeasured; From Dust specifics unconfirmed — not evidence | No primary measurement | Demote to non-evidence / Reported context only | Excluded |
+| PC-7 | SimLife / Eco (game) / Niche | Remain Unverified leads; do not cite as evidence | No verified source fetched | Keep Unverified; do not cite as evidence | Excluded |
+| PC-8 | PRIOR_ART_REGISTER.md:15 labels hunar4321 "(Unity) ... UNVERIFIED" | GitHub API: `hunar4321/particle-life`, MIT, created 2022-08-10, 3,386 stars / 345 forks, language HTML; 2D and 3D browser demos; four particle types fixed; TODO save/load; no evidence it is a Unity project | GitHub REST API; raw README | Update to Verified repo metadata; correct Unity label to MIT/HTML; still a simulation demo, not a structured game | Corrected |
+
 ## PC-1: Shiung & Hou DOI 10.1145/3681756.3697898
+
+**D-05 status:** Corrected
 
 **Original record:** EMERGENCE_RESEARCH.md:21-23; PRIOR_ART_REGISTER.md:13 cite DOI 10.1145/3681756.3697898 as "Particle Life (Shiung & Hou 2024)" origin
 
@@ -19,6 +34,8 @@ date: 2026-12-19
 
 ## PC-2: Couzin et al. 2005 citation correction
 
+**D-05 status:** Corrected
+
 **Original record:** RESEARCH_SOURCES.md:41-43 "guessed PNAS DOI ... 404" / Couzin full citation unverified
 
 **Corrected finding:** Couzin, Krause, Franks, Levin, "Effective leadership and decision-making in animal groups on the move", *Nature* 433(7025):513–516 (Feb 2005), DOI 10.1038/nature03236.
@@ -30,6 +47,8 @@ date: 2026-12-19
 ---
 
 ## PC-3: Sebastian Lague Particle Life project
+
+**D-05 status:** Excluded
 
 **Original record:** PRIOR_ART_REGISTER.md:16 Lague "Reported only"
 
@@ -43,6 +62,8 @@ date: 2026-12-19
 
 ## PC-4: Artificial Life Lab description
 
+**D-05 status:** Corrected
+
 **Earlier description risk:** Artificial Life Lab described as a "browser game / live lab"
 
 **Corrected finding:** Artificial Life Lab is Envirtech's Second Life virtual lab ("You can find us in Second Life © Envirtech Island"), page © 2011, Wayback capture 2016-10-10; Virtual Triops with proximity sensors, neural network, genotype/breeding. Not a browser game; live availability unconfirmed.
@@ -54,6 +75,8 @@ date: 2026-12-19
 ---
 
 ## PC-5: Tidepool prior-art entry
+
+**D-05 status:** Verified (store page only; hands-on pending — limitation recorded)
 
 **Earlier description:** Tidepool prior-art entry with unspecified verification status
 
@@ -67,6 +90,8 @@ date: 2026-12-19
 
 ## PC-6: Powder Game timing / From Dust specifics
 
+**D-05 status:** Excluded
+
 **Earlier risk:** Powder Game poke-to-consequence timing and From Dust specifics cited as evidence
 
 **Corrected finding:** Powder Game poke-to-consequence timing unmeasured; From Dust specifics unconfirmed — not evidence.
@@ -79,6 +104,8 @@ date: 2026-12-19
 
 ## PC-7: SimLife / Eco / Niche
 
+**D-05 status:** Excluded
+
 **Original record:** SimLife / Eco (game) / Niche
 
 **Corrected finding:** Remain Unverified leads; do not cite as evidence.
@@ -90,6 +117,8 @@ date: 2026-12-19
 ---
 
 ## PC-8: hunar4321 label correction
+
+**D-05 status:** Corrected
 
 **Earlier label:** hunar4321 "(Unity) ... stars/licence UNVERIFIED"
 
