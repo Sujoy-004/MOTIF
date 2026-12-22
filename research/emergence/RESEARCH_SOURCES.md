@@ -6,6 +6,13 @@
 > do not cite. `web_search` returned `HTTP 402 Insufficient Balance` this
 > session, so verification used direct `web_fetch` of known URLs only.
 
+> **Errata (2026-12-21):** historical Task 002 log; corrections in
+> [VERIFICATION-CORRECTIONS-2026-12-19.md](VERIFICATION-CORRECTIONS-2026-12-19.md)
+> supersede stale verification lines below (Shiung & Hou PC-1, Couzin PC-2,
+> Lague PC-3, hunar4321 PC-8, Tidepool PC-5). The current evidence register is
+> `docs/world-01-emergence/PRIOR-ART-ORIGINALITY-ASSESSMENT.md` (PA-01..PA-12);
+> the 2026-12-21 owner-observed evidence is in `HANDS-ON-REVIEW-LOG.md`.
+
 ## Verified (fetched 2026-12-15/16)
 
 1. WorldBox — https://en.wikipedia.org/wiki/WorldBox (2026-12-15).
@@ -27,21 +34,27 @@
    ecosystem, sandbox included, Downpour Safari/Challenge/Expedition.
    **Not fully fetched** — the Downpour/sandbox specifics above WERE in the
    retrieved excerpt; the full article was not paged through.
+   **D-05 PA-11 reclassification (2026-12-21):** Wikipedia is a secondary
+   source; the Downpour Safari/Challenge mode descriptions are `Reported`,
+   not primary-source verified. The official product page
+   (https://www.akuparagames.com/game/rain-world-downpour/) fetch failed
+   2026-12-21.
 6. itch.io particle-life tag — https://itch.io/games/tag-particle-life
    accessed 2026-12-16 (t10, HIGH confidence): 7 results, all simulations/
    tools, zero games at fetch time.
 7. Shiung & Hou 2024 (Particle Life) — doi:10.1145/3681756.3697898, cited via
-   t02 (paper exists; full text not fetched this session → treat the DOI as
-   Reported-grade until fetched).
+   t02 (full text not fetched → Reported-grade). **Per PC-1 (2026-12-19), this
+   is a SIGGRAPH Asia 2024 application poster, not the origin paper for the N×N
+   attraction/repulsion model; metadata verified via Crossref/Semantic Scholar.**
 
 ## Reported (subagent research — re-verify before citing)
 
 - t01 prior-art sweeps (Boids lineage, SimLife, Eco): partial report, tail
   recovered; individual product facts not re-fetched.
 - t02 artificial life: Reynolds boids, Vicsek transition, Couzin et al. 2005
-  leaders-without-leaders (**full citation UNVERIFIED; a guessed PNAS DOI
-  returned 404 — do not print an invented DOI**), stigmergy, Particle Life
-  matrix mechanics.
+  leaders-without-leaders (full citation corrected per PC-2: *Nature*
+  433(7025):513–516, DOI 10.1038/nature03236; the guessed PNAS DOI was wrong),
+  stigmergy, Particle Life matrix mechanics.
 - t03 complexity science: phase-transition framing, criticality-evidence
   standards, regime/metric definitions (partial; middle recoverable from
   session blocks if needed).
@@ -62,13 +75,14 @@
 
 ## Unverified — do not cite until fetched
 
-- hunar4321 particle-life: stars, licence, dates. (Existence of a popular
-  Unity particle-life demo is Reported; all specifics Unverified.)
-- Sebastian Lague Particle Life: project specifics. (Flagged conflation risk
-  with hunar4321 — keep separate.)
+- hunar4321 particle-life: historical Unverified lead only. **Corrected per
+  PC-8 (2026-12-19): GitHub API shows MIT/HTML, created 2022-08-10; owner-observed
+  2D evidence and source-code inspection recorded 2026-12-21 — see PA-08.**
+- Sebastian Lague Particle Life: project specifics remain Unverified and
+  excluded per PC-3 (2026-12-19); do not cite as evidence.
 - Spore/WorldBox/Powder Game **numeric** claims beyond the Verified entries
   above (sales figures, exact release dates for ports, review scores).
-- Couzin et al. 2005 full citation/DOI.
+- Couzin et al. 2005 full citation/DOI. **Superseded per PC-2 (2026-12-19):** Crossref verified *Nature* 433(7025):513–516, DOI 10.1038/nature03236 (not PNAS). The conceptual leaders-without-leaders claim remains Reported (subagent research) and is background only, not mechanic evidence.
 - Any mobile-performance or agent-count figure (no benchmark exists yet).
 
 ## Session method note

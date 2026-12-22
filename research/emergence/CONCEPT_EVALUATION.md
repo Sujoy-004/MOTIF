@@ -7,6 +7,16 @@
 > approved. All are provisional hypotheses for design review.** Concepts are
 > scored *after* applying the adversarial checklist (t10): banned claims
 > removed, world-ownership respected, perf/determinism gates noted.
+>
+> **Scope correction (2026-12-21):** this is a historical evaluation. The current
+> provisional direction is **C5 Keystone Cascade Designer combined with C2
+> Perturbation Engineer restricted to World 01-owned operations**: C2 is limited
+> to adding or removing an entity kind, or changing a relationship in the
+> existing relationship matrix. Environmental disturbances, barriers, drought,
+> predator-introduction and similar environmental manipulation described in the
+> original C2 text below are **excluded** from World 01 — they belong to Worlds
+> 03/05 territory and must not be reintroduced as the W01 mechanic. Resilience /
+> recovery is likewise excluded (W01-D-07).
 
 ## Candidates
 
@@ -19,6 +29,7 @@ works to reach target regimes.
 - **Weighted ≈ 62/100.** Risk: becomes a spreadsheet; Spore lesson must be inverted — traits need *systemic* consequences, not parts.
 
 ### C2 — Perturbation Engineer
+*(Historical text; environmental operations below are excluded from World 01 per the 2026-12-21 scope correction: W01 C2 = add/remove one kind or change one relationship in the matrix only.)*
 Player chooses *when/what* disturbance to apply (feed pulse, barrier, predator seed, drought) and is scored on the ecosystem reaching a *different viable regime* — timing is the skill.
 - Differentiation 4 — timing/succession-as-skill is thinly occupied; From Dust gestures at it.
 - Enjoyment 4 · Replay 5 · Understandability 4 (one verb: poke/place) · Buildability 4 (reuses sandbox sim; challenges are configs) · Scope 5 (pure W01) · Accessibility 4.

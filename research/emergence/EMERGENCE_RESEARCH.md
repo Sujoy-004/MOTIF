@@ -4,6 +4,17 @@
 > [RESEARCH_SOURCES.md](RESEARCH_SOURCES.md); nearest products are in
 > [PRIOR_ART_REGISTER.md](PRIOR_ART_REGISTER.md). All mechanics below are
 > **provisional hypotheses** for design review — none is an approved requirement.
+>
+> **Errata (2026-12-21):** this is a historical Task 002 synthesis. The 2026-12-19
+> corrections in [VERIFICATION-CORRECTIONS-2026-12-19.md](VERIFICATION-CORRECTIONS-2026-12-19.md)
+> and the 2026-12-21 evidence update in
+> `docs/world-01-emergence/PRIOR-ART-ORIGINALITY-ASSESSMENT.md` (PA-01..PA-12) take
+> precedence where they differ: Shiung & Hou 2024 (PC-1) is an application poster,
+> not the origin paper for the N×N model; Couzin et al. 2005 is *Nature* DOI
+> 10.1038/nature03236 (PC-2); Tidepool has partial owner-observed T1–T4 evidence;
+> hunar4321 is MIT/HTML with owner-observed 2D evidence and source-code inspection.
+> The C2 description is bounded: C2 perturbations in World 01 are add/remove one
+> kind or change one relationship only — no environmental manipulation.
 
 ## 1. What "emergence" must mean to be designable (t02/t03)
 
@@ -18,12 +29,14 @@ Mechanics with sources (t02, recovered in full):
   nobody coded. Flocking ≠ schooling ≠ murmuration in difficulty of control.
 - **Vicsek model**: order emerges past a noise/order phase transition —
   the canonical proof that "calm ↔ restless" is a real dial, not flavour.
-- **Particle Life** (Shiung & Hou 2024, doi:10.1145/3681756.3697898): an
-  abstract N×N attraction/repulsion matrix between colour kinds; clustering,
-  chasing, orbiting and oscillation emerge from the matrix alone.
+- **Particle Life**: an abstract N×N attraction/repulsion matrix between colour
+  kinds; clustering, chasing, orbiting and oscillation emerge from the matrix
+  alone. (Established prior art: hunar4321 Particle Life PA-08, RenderQueue
+  Particle Life PA-09. Shiung & Hou 2024, doi:10.1145/3681756.3697898, is an
+  application poster only — see PC-1 — not the origin paper for the N×N model.)
 - **Couzin et al. (2005)**: leaders-without-leaders — coordinated motion with
-  informed minorities and no commander. (Full citation **UNVERIFIED** in this
-  session; a guessed DOI 404'd. Do not print an invented DOI.)
+  informed minorities and no commander. Citation corrected per PC-2: *Nature*
+  433(7025):513–516, DOI 10.1038/nature03236 (not PNAS).
 - **Stigmergy**: agents modify a shared environment that then steers other
   agents — the mechanism behind trails/nests/paths in W01 candidates.
 

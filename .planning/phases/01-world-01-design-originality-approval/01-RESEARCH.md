@@ -1,5 +1,7 @@
 # Phase 01: World 01 Design & Originality Approval - Research
 
+> **Errata (2026-12-21):** this is a historical research/planning document. The planned `checks/validate-phase1.mjs` validator and its test were **never created**; actual Phase 01 validation used direct shell-based checks recorded in `01-VALIDATION-REPORT.md`. Any instruction below to run that script is a historical plan, not a record that it was executed.
+
 **Researched:** 2026-12-19
 **Domain:** Design-governance, prior-art/originality evidence, owner approval gates (document-only phase; no application implementation)
 **Confidence:** HIGH for governance structure, traceability requirements, and D-05 prior-art corrections; MEDIUM for hands-on review feasibility (not yet executed); open items marked explicitly.

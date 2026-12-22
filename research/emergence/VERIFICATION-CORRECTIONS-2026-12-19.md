@@ -5,6 +5,8 @@ date: 2026-12-19
 
 # Verification Corrections — 2026-12-19
 
+> **Update (2026-12-21):** the 2026-12-19 corrections above/below remain the D-05 ledger. Subsequent partial owner-observed evidence and additional prior-art sources are recorded in `docs/world-01-emergence/PRIOR-ART-ORIGINALITY-ASSESSMENT.md` (PA-01..PA-12) and `HANDS-ON-REVIEW-LOG.md`: Tidepool T1–T4 were owner-observed (T2 initial configuration on default `tidepool` seed only; `MOTIF2026` attempt invalid; drift-counter internals not inspected; T4 local change does not prove non-propagation) and hunar4321 2D was owner-observed with source-code inspection (simulation demo, not a structured game; Random Rules/Symmetric Rules/Random Exploration not manually tested; separate 2026-12-19 3D log entry unsupported and not merged). **D-04 limitation exception is recorded as `Approved` in `OWNER-APPROVAL-RECORD.md` row 15 with owner initials `S_J_Y` and date 2026-12-21 (remaining hands-on tests NOT performed; not a completed hands-on review)**; D-05 owner decision is recorded as `Conditional` in `OWNER-APPROVAL-RECORD.md` row 14 with owner initials `S_J_Y` and date `2026-12-21`; the four conditions recorded there remain OPEN and are NOT completed by that decision (design remains PROPOSED — NOT APPROVED; D-17 open). New prior art added 2026-12-21: RenderQueue Particle Life (PA-09), ALIEN (PA-10), Rain World: Downpour (PA-11; official page fetch failed, Wikipedia page-level), The Powder Toy (PA-12). `validate-phase1.mjs` cited in earlier plans was never created; shell-based checks are recorded in `01-VALIDATION-REPORT.md`. **Later update (2026-12-21):** after the four conditions were fulfilled (PA-11 evidence reclassified `Reported`; evidence tiers harmonized; stale Couzin and PA-07 records corrected with history retained; three additional matrix repositories explicitly excluded pending documentation), the owner explicitly authorized promotion of D-05 from `Conditional` to `Approved`; `OWNER-APPROVAL-RECORD.md` row 14 now records `Approved` with owner initials `S_J_Y` and date `2026-12-21`. Approval does not mean PA-11 has primary-source verification, the excluded repositories were researched, D-03 is approved, research is globally exhaustive, or originality/feasibility is proven (design remains PROPOSED — NOT APPROVED; D-17 open).
+
 ## Correction ledger table
 
 | ID | Original record | Corrected finding (verified 2026-12-19) | Evidence source | Required action | D-05 status |
@@ -132,3 +134,7 @@ date: 2026-12-19
 **Verification date:** 2026-12-19
 **Source:** Primary metadata fetched via Crossref works API, Semantic Scholar paper API, GitHub REST API, Wayback Machine
 **Note:** Web search unavailable (HTTP 402 observed via the web-search tool this session). Absence of web-search hits is not evidence of absence.
+
+---
+
+> **2026-12-22 current-state note:** D-17 was recorded APPROVED 2026-12-21 by written authorization and administratively closed 2026-12-22 via the owner-accepted delegated technical review. D-05 approval and its recorded limitations stand. No evidence tier changed and no new research was performed: PA-11 remains `Reported`, and the three excluded repositories (HackerPoet/Particle-Life, fnky/particle-life and tom-mohr/particle-life-app) remain undocumented. Earlier dated update notes above are preserved as history.

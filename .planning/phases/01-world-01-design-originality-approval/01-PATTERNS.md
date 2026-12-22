@@ -1,5 +1,7 @@
 # Phase 01: World 01 Design & Originality Approval — Pattern Map
 
+> **Errata (2026-12-21):** this is a historical planning document. The planned `validate-phase1.mjs` validator and `validate-phase1.test.mjs` test described below were **never created**; actual Phase 01 validation used direct shell-based checks recorded in `01-VALIDATION-REPORT.md`.
+
 **Mapped:** 2026-12-19
 **Files analyzed:** 15 (11 new, 4 modified/conditional)
 **Analogs found:** 11 / 15 (10 via documentation/format analogs; 1 partial JSON format analog; 4 with no code analog — greenfield Node script/test + two template-only artifacts)
