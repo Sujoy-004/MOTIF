@@ -12,7 +12,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 
 ## Phases
 
-- [ ] **Phase 1: World 01 Design & Originality Approval** - Owner-approved World 01 design specification and acceptance gates backed by prior-art evidence
+- [x] **Phase 1: World 01 Design & Originality Approval** - Owner-approved World 01 design specification and acceptance gates backed by prior-art evidence (completed 2026-12-22)
 - [ ] **Phase 2: Platform Foundation & MOTIF Shell** - Browser-only platform foundation on the approved stack presenting five worlds with only World 01 active
 - [ ] **Phase 3: World 01 EMERGENCE Playable Build** - Playable browser build implementing the owner-approved World 01 design specification
 - [ ] **Phase 4: Validation, Browser Compatibility & Security Assurance** - Testing and security gates evidenced with real-device/browser validation
@@ -29,7 +29,7 @@ Decimal phases appear between their surrounding integers in numeric order.
   2. A prior-art/originality assessment for the chosen core mechanic is documented with existing implementations, overlaps, evidence and uncertainty; no mechanic is approved without it and no "unprecedented" claim is made without evidence.
   3. Every provisional research item considered for World 01 (C5+C2 direction, modes, resilience/stability/recovery theme, first-release shape) is explicitly marked approved or unapproved by the owner; unapproved items remain provisional and outside requirements.
   4. Any decision or external action outside recorded owner approval is recorded as requiring explicit owner authorization.
-**Plans**: 5/5 plans executed (execution complete; phase awaits owner sign-off)
+**Plans**: 5/5 plans complete (execution complete; D-17 owner decision recorded 2026-12-21; UAT 6/6 and verification passed 2026-12-22; Phase 1 complete 2026-12-22)
 - [x] 01-01-PLAN.md
 - [x] 01-02-PLAN.md
 - [x] 01-03-PLAN.md
@@ -88,17 +88,21 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. World 01 Design & Originality Approval | 5/5 | In Progress — awaiting owner sign-off | - |
+| 1. World 01 Design & Originality Approval | 5/5 | Complete — D-17 approved 2026-12-21; UAT 6/6 + verification passed 2026-12-22 | 2026-12-22 |
 | 2. Platform Foundation & MOTIF Shell | 0/TBD | Not started | - |
 | 3. World 01 EMERGENCE Playable Build | 0/TBD | Not started | - |
 | 4. Validation, Browser Compatibility & Security Assurance | 0/TBD | Not started | - |
 | 5. Release Gate & Open-Source Readiness | 0/TBD | Not started | - |
 
-### Phase 1 Execution Complete — Awaiting Owner Sign-off
+### Phase 1 Complete — World 01 Design & Originality Approval (closed 2026-12-22)
 - All 5 plans (01-01 through 01-05) executed sequentially on main working tree; all task-output commits landed
 - All plan artifacts created; validation report re-verified 2026-12-20 15:05 IST (root-doc SHA-256 4/4, D-traceability 17/17, REQ coverage 2/2)
-- D-04 gate: INCOMPLETE — limitation documented, owner waiver or hands-on session pending
-- D-05 gate: corrections recorded, owner review pending
-- Owner decisions outstanding: §5.2 object-kind candidate selection (W01-D-08), §15.6 observation rubric (D-16), final sign-off
-- Phase status: PROPOSED — NOT APPROVED pending owner sign-off in OWNER-APPROVAL-RECORD.md — the phase stays open until that dated entry exists
-
+- 2026-12-21 maintenance reconciliation: DESIGN-SPEC v3 (Candidate B/C scoped to W01, §5.3 relationship/placement contracts, §15.6 rubric wording aligned to W01-owned C2 changes and observation-window limits), prior-art PA-01..PA-12 with partial owner-observed evidence, stale validator references corrected, validation report re-verified with actual shell checks
+- D-04 gate: owner limitation exception recorded 2026-12-21 — owner accepted L-01–L-06 as an explicit exception; remaining Tidepool T5–T11 and hunar4321 3D/controls NOT performed; `OWNER-APPROVAL-RECORD.md` row 15 set `Approved` for the limitation exception with owner initials S_J_Y and date 2026-12-21 — not a completed hands-on review
+- D-05 gate: owner approval recorded 2026-12-21 — `OWNER-APPROVAL-RECORD.md` row 14 set `Approved` with owner initials S_J_Y and date 2026-12-21 after the four conditions on the earlier same-day `Conditional` acceptance were fulfilled through documented changes (PA-11 evidence reclassified `Reported`; evidence tiers harmonized; Couzin citation and PA-07 classification corrected with history retained; HackerPoet/Particle-Life, fnky/particle-life and tom-mohr/particle-life-app explicitly excluded pending documentation); the historical conditional entry is preserved; approval is not a certification of exhaustive research, originality/uniqueness or feasibility and is not approval of any mechanic or the design
+- D-16 gate: owner approval recorded 2026-12-21 — `OWNER-APPROVAL-RECORD.md` row 13 set `Approved` with owner initials S_J_Y and date 2026-12-21 after the five conditions on the earlier same-day `Conditional` decision were fulfilled (§15.6 S/C/U classification and measurement framework; Candidate A hypothetical examples; W01-D-08 dependency record; reproducibility protocol; four §12.2 thresholds kept TBD with ownership and stale cross-references corrected); the historical conditional entry is preserved; approval is not of any numeric threshold, mechanic or the design
+- Per-item ledger: all 17 rows `Approved` as of 2026-12-21 (rows 1–4, 6–12, 16 and 17 recorded with owner initials S_J_Y under explicit owner delegation; rows 5, 13, 14 and 15 retain earlier conditions)
+- Owner decision: final sign-off (§3, D-17) is **recorded APPROVED 2026-12-21 by written authorization**; on 2026-12-22 the owner accepted the completed delegated technical review (`docs/world-01-emergence/DELEGATED-TECHNICAL-REVIEW-2026-12-22.md`; reviewer ChatGPT; no critical design flaw requiring reversal) as the Phase 1 administrative closure basis. Attestation disposition: 1 checked as directly supported; 2–4 visibly unchecked and closed by owner-accepted delegated-review substitution; no signature supplied or fabricated. Commit/push authorization for Phase 1 closeout recorded in `OWNER-APPROVAL-RECORD.md` §2 (limited to Phase 1 closeout).
+- W01-D-08 gate: owner selection recorded 2026-12-21 — `OWNER-APPROVAL-RECORD.md` row 5 set `Approved` with owner initials S_J_Y and date 2026-12-21; Candidate A (Abstract behavioural kinds: Seeking, Fleeing, Neutral) selected; the ~3-kind cap remains provisional and matrix/Neutral semantics remain unresolved; the selection approves the kind set only.
+- Closure evidence: UAT 6/6 passed (status `complete`), `01-VERIFICATION.md` status `passed` (18/18 must-haves verified, covered digest `v4:sha256:ae830f01f219731d2c29c663fd1a6735f3baf4043215b1d07dfa55e84d2980b5`), validator 14/14 and tests 10/10 pass, `01-SECURITY.md` 10/10 threats closed (`threats_open: 0`).
+- Phase status: design baseline **OWNER-APPROVED 2026-12-21** (D-17 written authorization); **Phase 1 complete 2026-12-22**. Qualifications preserved: D-04 limitation exception (Tidepool T5–T11, hunar4321 3D/controls NOT performed); D-05 conditions/limitations; D-16 five corrections and four §12.2 thresholds remain `TBD`; deferred details remain deferred; no runtime/security/performance proof or novelty guarantee. No implementation or Phase 2 work started.

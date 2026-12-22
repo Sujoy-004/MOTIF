@@ -1,0 +1,38 @@
+{
+  "contract": "1.0.0",
+  "flavor": "core",
+  "milestone": null,
+  "phases": [
+    {
+      "number": "1",
+      "name": "World 01 Design & Originality Approval",
+      "status": "complete"
+    },
+    {
+      "number": "2",
+      "name": "Platform Foundation & MOTIF Shell",
+      "status": "pending"
+    },
+    {
+      "number": "3",
+      "name": "World 01 EMERGENCE Playable Build",
+      "status": "pending"
+    },
+    {
+      "number": "4",
+      "name": "Validation, Browser Compatibility & Security Assurance",
+      "status": "pending"
+    },
+    {
+      "number": "5",
+      "name": "Release Gate & Open-Source Readiness",
+      "status": "pending"
+    }
+  ],
+  "next": {
+    "command": "/gsd-progress --next",
+    "label": "Advance to the next step (plan phase 2)",
+    "reason": "Phase 2 of 5 — needs a plan"
+  },
+  "updated_at": "2026-12-22T03:43:07.461Z"
+}

@@ -46,7 +46,7 @@ Explicitly excluded. Documented to prevent scope creep.
 | Backend, database, cloud infrastructure, physics engine, third-party game service | D3: not approved; requires written proposal + owner approval |
 | Desktop client install | D3: browser-only delivery |
 | Multiplayer, leaderboards, cloud accounts, cross-device sync | Not in initial scope; requires new infrastructure + security review |
-| Provisional World 01 research direction (C5+C2, Free Experiment/Challenges modes, resilience/stability/recovery theme, ~3 object types first-release shape) | Provisional, unvalidated research recommendations — not approved requirements; owner must approve via World 01 design specification |
+| Deferred / provisional World 01 details: ~3 object-kind cap, exact challenge count, matrix/Neutral semantics, storage/replay mechanisms, numeric thresholds; plus excluded worlds and sharing/export | The C5+C2 direction, Free Experiment/Challenges direction, resilience exclusion, Candidate A kind-set selection and scoped first-release package were approved per item on 2026-12-21 (D-01, D-02, D-06, D-07, D-08, D-11; `docs/world-01-emergence/OWNER-APPROVAL-RECORD.md`). The listed details remain provisional/deferred or excluded (D-10, D-16); no numeric threshold is approved |
 | Unprecedented-mechanic claims without prior-art evidence | Root PROJECT.md § Originality; PRIOR_ART_REGISTER.md bans |
 | Unapproved build tooling, hosting/deployment choices, repository governance | Root DECISIONS.md unresolved items; each requires explicit owner approval |
 
@@ -56,8 +56,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| REQ-originality-prior-art | Phase 1 | Complete |
-| REQ-owner-authority | Phase 1 | Complete |
+| REQ-originality-prior-art | Phase 1 | Complete — D-17 APPROVED 2026-12-21; Phase 1 closed 2026-12-22 via owner-accepted delegated technical review |
+| REQ-owner-authority | Phase 1 | Complete — D-17 APPROVED 2026-12-21; Phase 1 closed 2026-12-22 via owner-accepted delegated technical review |
 | REQ-product-identity | Phase 2 | Pending |
 | REQ-five-worlds-sequential | Phase 2 | Pending |
 | REQ-approved-stack | Phase 2 | Pending |
@@ -72,6 +72,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 - Mapped to phases: 10
 - Unmapped: 0 ✓
 
+**Phase 1 status note (2026-12-22):** `REQ-originality-prior-art` and `REQ-owner-authority` are covered by the Phase 1 plan set. The owner recorded the D-17 §3 decision as **APPROVED** on 2026-12-21 by written authorization and on 2026-12-22 accepted the completed delegated technical review as the Phase 1 administrative closure basis (`docs/world-01-emergence/DELEGATED-TECHNICAL-REVIEW-2026-12-22.md`; outcome: no critical design flaw requiring reversal). Attestation disposition is recorded in `OWNER-APPROVAL-RECORD.md` §3: attestation 1 checked as directly supported by the owner's written statement, attestations 2–4 visibly unchecked and closed by transparent owner-accepted delegated-review substitution; no signature supplied. Phase 1 UAT and verification closed through the GSD workflow on 2026-12-22. Qualifications preserved: D-04 limitation exception is not a completed hands-on review; D-05 conditions and limitations stand; D-16 five corrections and four §12.2 TBD thresholds stand; provisional/deferred details remain deferred; no runtime, security, performance or novelty guarantee is established.
+
 ---
 *Requirements defined: 2026-12-19*
-*Last updated: 2026-12-19 — added REQ-security-assurance (Phase 4) and corrected D1 repository wording*
+*Last updated: 2026-12-22 — Phase 1 closeout: corrected out-of-scope wording to distinguish approved World 01 direction from deferred/provisional details; updated Phase 1 traceability and status note to record GSD closure*

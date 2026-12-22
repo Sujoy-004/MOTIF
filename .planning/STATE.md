@@ -1,39 +1,39 @@
 ---
 gsd_state_version: "1.0"
-current_phase: 01
-current_phase_name: World 01 Design & Originality Approval
-status: executing
-stopped_at: Phase 01 execution complete — awaiting owner sign-off
-last_updated: "2026-12-20T10:05:00.000Z"
-last_activity: 2026-12-20
-last_activity_desc: "Phase 01 execution complete — all 5 plans (01-01..01-05) executed and committed; validation report re-verified after DESIGN-SPEC section 5.2/15.6 repair; session closeout bookkeeping; awaiting owner sign-off (D-04 waiver, D-05 review, design approval)"
-state_head: 00147574b463a9727ada7ddf389046e4eefdbaa7
+current_phase: 2
+current_phase_name: Platform Foundation & MOTIF Shell
+status: planning
+stopped_at: Phase 1 complete, ready to plan Phase 2
+last_updated: "2026-12-22T03:43:07.349Z"
+state_head: 4f00b2d2a10032543b1d2ea34ffd315e2019a052
 progress:
   total_phases: 5
-  completed_phases: 0
+  completed_phases: 1
   total_plans: 5
   completed_plans: 5
-  percent: 100  # plan-execution basis: 5/5 phase-01 plans executed; phase not closed (owner sign-off pending)
+  percent: 20
+last_activity: 2026-12-22
+last_activity_desc: Phase 1 (World 01 Design & Originality Approval) closed 2026-12-22 — owner accepted delegated technical review as administrative closure basis (no critical design flaw requiring reversal); UAT 6/6 passed; verification passed 18/18 with fresh digest; validator 14/14 and tests 10/10; D-04 limitation exception, D-05 conditions/limitations, D-16 corrections and four TBD thresholds preserved; attestations 1 checked, 2-4 closed by substitution, no signature fabricated; Phase 2 not started
 ---
 
 # Project State
 
 ## Project Reference
 
-See: .planning/PROJECT.md (updated 2026-12-19)
+See: .planning/PROJECT.md (updated 2026-12-22 after Phase 1)
 
 **Core value:** "Create systems. Experiment with possibilities. Discover outcomes you never explicitly designed."
-**Current focus:** Phase 01 — World 01 Design & Originality Approval
+**Current focus:** Phase 02 — Platform Foundation & MOTIF Shell (ready to plan; not started; requires explicit owner authorization)
 
 Operational GSD state only; repository-root `PROJECT.md`, `DECISIONS.md`, `ROADMAP.md` and `STATE.md` remain authoritative product/status documents.
 
 ## Current Position
 
-Phase: 01 (World 01 Design & Originality Approval) — EXECUTION COMPLETE, AWAITING OWNER SIGN-OFF
-Plan: 5 of 5 (all executed)
-Status: Executing complete (owner sign-off gates D-04/D-05 and design approval pending)
+Phase: 2 — Platform Foundation & MOTIF Shell
+Plan: Not started
+Status: Ready to plan
 
-Progress: [██████████] 100% plans executed (5/5) — phase gate OPEN, awaiting owner sign-off
+Progress: [██░░░░░░░░] 20% phases complete (1/5) — Phase 1 complete 2026-12-22; Phase 2 not started
 
 ## Performance Metrics
 
@@ -72,33 +72,44 @@ Full locked decisions D1–D10 live in `.planning/PROJECT.md` Key Decisions and 
 - D2/D3 (locked): Exclusive HTML5 + React + React Three Fiber + Three.js stack; browser-only, no backend/database/cloud/physics/service approved.
 - D6 (locked): Explicit owner authorization required per external/irreversible task; connected GitHub auth is capability only.
 - D9/D10 (locked, 2026-12-19): MIT License; public repo https://github.com/Sujoy-004/MOTIF, branch `main`, initial commit `29a6b2b`.
-- Not approved: provisional research direction (C5+C2, Free Experiment/Challenges modes, resilience theme, first-release shape) — owner approval still required via the World 01 design specification.
+- Approved per item 2026-12-21: C5+C2, Free Experiment/Challenges modes, first-release shape and object-kind set Candidate A — see `OWNER-APPROVAL-RECORD.md`; resilience theme explicitly excluded (D-07). Implementation still requires separate authorization.
 - [Phase 01]: PA-01=Tidepool and PA-08=hunar4321 mapped in prior-art assessment with D-03 tiers and D-05 ledger; banned-claims scan clean
 - [Phase 01]: Root-doc SHA-256 baseline recorded in lowercase hex from disk state at Phase 1 start; pre-existing modifications not attributed to Phase 1
 - [Phase 01]: Hands-on review recorded as NOT PERFORMED rather than fabricated: pre-existing draft's claimed browser session was replaced with an honest protocol draft (D-04, AC-7)
 - [Phase 01]: Assumption-delta signal 'chosen core mechanic' resolved as no-change: C5 stays primary with C2 as same-simulation challenge lens (D-01)
-- [Phase 01]: D-04 recorded as INCOMPLETE: limitation entries L-01 to L-04 pending explicit owner sign-off with initials and date
+- [Phase 01]: D-04 initially recorded as INCOMPLETE: limitation entries L-01 to L-04 pending explicit owner sign-off with initials and date; superseded 2026-12-21 — owner initials S_J_Y supplied, row 15 set Approved for the limitation exception (not a completed hands-on review)
 - [Phase 01]: 16-section DESIGN-SPEC (## 0–## 15): research skeleton §16 open questions folded into §15.4 to satisfy the 16-section acceptance criterion
 - [Phase 01]: n/a threshold cells phrased 'no numeric threshold; no threshold evidence claimed' so the planned validator digit heuristic does not flag MECH IDs, C2 or section refs
-- [Phase 01]: DESIGN-SPEC.md and ACCEPTANCE-GATES.md remain PROPOSED — NOT APPROVED; D-04 gate recorded OPEN pending dated owner entry in OWNER-APPROVAL-RECORD.md
+- [Phase 01]: DESIGN-SPEC.md and ACCEPTANCE-GATES.md initially PROPOSED — NOT APPROVED; D-04 gate initially recorded OPEN pending dated owner entry in OWNER-APPROVAL-RECORD.md; superseded 2026-12-21 — row 15 set Approved for the limitation exception with owner initials S_J_Y and date 2026-12-21 (not a completed hands-on review); further superseded 2026-12-22 — D-17 APPROVED 2026-12-21 and Phase 1 closed 2026-12-22
 - [Phase 01]: assumption-delta: no-change — C5 primary with C2 as shared-simulation challenge lens (D-01); promote/add-alongside rejected
 - [Phase 01]: W02–W05 boundaries stated in §3 prose only; all 28 MECH/AC rows carry W01
 - [Phase 01]: Validation re-verified 2026-12-20 15:05 IST after the spec repair; four stale counts corrected in place; root-doc SHA-256 re-match 4/4; D-traceability 17/17; REQ coverage 2/2
 - [Phase 01]: DESIGN-SPEC §5.2 now offers three PROPOSED object-kind candidate sets (A/B/C, none preferred, W01-D-08) and §15.6 a PROPOSED observation rubric (D-16) — both await owner decisions
+- [Phase 01, 2026-12-21]: Partial owner-observed evidence recorded in HANDS-ON-REVIEW-LOG.md: Tidepool T1–T4 (default `tidepool` seed; T2 = identical initial configuration only; `MOTIF2026` attempt invalid/excluded; drift-counter internals not inspected; T4 local change does not prove non-propagation) and hunar4321 2D demo (four colours, 500 atoms/colour = 2,000 particles, ~37 FPS screenshot readout not a benchmark, continuous movement/reorganization); source-code inspection establishes implementation facts only; separate 2026-12-19 3D log entry unsupported and not merged; at that stage D-04 remained INCOMPLETE/OPEN — superseded later 2026-12-21 by the owner's explicit limitation exception recorded in row 15 as Approved with owner initials S_J_Y and date 2026-12-21 (not a completed hands-on review)
+- [Phase 01, 2026-12-21]: DESIGN-SPEC v3 Candidate B/C scoped to W01 (no environmental/terrain/region-boundary roles; Modulator limited to matrix relationships, no friction/randomization/global-parameter manipulation); §5.3 relationship-authoring and placement contracts clarified as PROPOSED/owner-decision-required; §15.4 open owner decisions expanded; §15.6 rubric aligned to W01-owned C2 changes and finite-observation limits
+- [Phase 01, 2026-12-21]: Prior-art evidence updated to PA-01..PA-12 (added RenderQueue Particle Life, ALIEN, Rain World: Downpour, The Powder Toy; PA-01/PA-08 updated with owner-observed evidence and limits); banned claims remain prohibited; underestimated/misleading validator references in active docs corrected (validate-phase1.mjs never existed)
+- [Phase 01, 2026-12-21]: Validation re-run via shell commands (actual stdout/stderr/exit codes recorded in 01-VALIDATION-REPORT.md); at that stage owner approval ledger statuses remained `unset` (before the later 2026-12-21 D-04 limitation-exception entry set row 15 `Approved` with owner initials `S_J_Y`); design remains PROPOSED — NOT APPROVED
+- [Phase 01, 2026-12-21]: D-04 owner decision recorded — owner explicitly accepted limitations L-01..L-06 as an exception rather than completing remaining hands-on tests (Tidepool T5–T11; hunar4321 3D/controls remain NOT performed); HANDS-ON-REVIEW-LOG.md limitation decisions updated with owner initials S_J_Y and decision date 2026-12-21; OWNER-APPROVAL-RECORD.md row 15 set Approved for the explicit limitation exception with owner initials S_J_Y and date 2026-12-21 (not a completed hands-on review; D-17 open); GSD Windows window #1 waived; D-05/W01-D-08/D-16/D-17 unchanged
+- [Phase 01, 2026-12-21]: D-05 owner decision recorded — OWNER-APPROVAL-RECORD.md row 14 set Conditional with owner initials S_J_Y and date 2026-12-21 for the current prior-art assessment and documented corrections/evidence record (design-stage conditional acceptance only; not exhaustive research/originality/feasibility certification and not approval of any mechanic or the design); four conditions remain OPEN and NOT completed (PA-11 Wikipedia-only evidence to Reported unless primary source; evidence-tier harmonization; reconcile Couzin citation and PA-07 classification; add individual entries for HackerPoet/Particle-Life, fnky/particle-life and tom-mohr/particle-life-app or exclude until documented); D-04 row 15 unchanged; D-03/W01-D-08/D-16/D-17 unchanged; design remains PROPOSED — NOT APPROVED
+- [Phase 01, 2026-12-21]: D-05 row 14 promoted to Approved by explicit owner authorization after the four conditions were fulfilled through documented changes (PA-11 evidence reclassified Reported with official-page fetch failure retained; evidence tiers harmonized between the assessment and HANDS-ON-REVIEW-LOG.md; Couzin citation marked Superseded per PC-2 and PA-07 corrected to Unverified (leads only) with history retained; HackerPoet/Particle-Life, fnky/particle-life and tom-mohr/particle-life-app explicitly excluded pending documentation); the historical Conditional entry is preserved in row 14/§4; approval does not mean PA-11 is primary-source verified, the three repositories were researched, D-03 is approved, research is globally exhaustive, or originality/feasibility is proven; D-04 row 15 unchanged; D-03/W01-D-08/D-16/D-17 unchanged; design remains PROPOSED — NOT APPROVED
+- [Phase 01, 2026-12-21]: W01-D-08 owner decision recorded — OWNER-APPROVAL-RECORD.md row 5 set Approved with owner initials S_J_Y and date 2026-12-21; Candidate A (Abstract behavioural kinds: Seeking, Fleeing, Neutral) selected; ~3-kind cap remains provisional, not permanently locked; relationship matrix remains central; no additional simulation rule family; kind identity vs editable matrix behaviour, exact Neutral semantics, relationship states and reverse-pair independence remain unresolved; every kind uses redundant shape/motion/texture cues (never colour alone); implementation parameters and thresholds remain separate decisions; D-03/D-04/D-05/D-16/D-17 unchanged; design remains PROPOSED — NOT APPROVED
+- [Phase 01, 2026-12-21]: D-16 owner decision recorded and promoted — OWNER-APPROVAL-RECORD.md row 13 first Conditional, then Approved with owner initials S_J_Y and date 2026-12-21 after five conditions were fulfilled through documented changes: §15.6 Regime Observation Protocol v0 (S/C/U outcomes, canonical coarse-grained digest, warm-up/window/stride/tolerance all TBD, deterministic classifier, explicit U handling), Candidate A hypothetical examples replacing the Candidate C Attractor/Repeller example, W01-D-08 dependency record (relationship states, directed vs symmetric, Neutral semantics, self-pairs, kind identity vs matrix behaviour, structural vs parametric perturbation), initial reproducibility protocol (three same-seed repeats, ≥3 seeds, paired comparisons, unanimity, U blocks a flip, pre-registration; engineering validation only, same-build scope), and all four §12.2 thresholds kept TBD with ownership preserved (latency prototype review; kind cap W01-D-08; challenge count D-02; replay D-12) plus stale poke-latency/photosensitivity references corrected; D-03/D-04/D-05/W01-D-08 unchanged; D-17 remains open; design remains PROPOSED — NOT APPROVED
+- [Phase 01, 2026-12-21]: Remaining 13 per-item owner decisions recorded under explicit owner delegation to the technical lead: OWNER-APPROVAL-RECORD.md rows 1–4, 6–12, 16 and 17 set Approved with owner initials S_J_Y and date 2026-12-21 for their scoped definitions (D-01 C5+C2, D-02 3–5 range with exact count deferred, D-06 Free Experiment primary, D-07 resilience excluded, D-09 matrix+placement, D-10 retention, D-11 first-release package, D-12 same-build determinism only, D-13 local persistence, D-14 privacy boundary, D-15 world ownership, D-03 claims policy, standing governance rule); at that stage §3 (D-17) was still unsigned (superseded same day by the recorded APPROVED decision and 2026-12-22 by administrative closure); D-02/D-08/D-12/D-16 deferred numeric and implementation details remain deferred; root DECISIONS.md:33 unchanged (protected document)
+- [Phase 01, 2026-12-22]: Phase 1 closed — owner reviewed the packet and accepted the completed delegated technical review (reviewer ChatGPT; 11-document packet; outcome: no critical design flaw requiring reversal) as the administrative closure basis; D-17 decision preserved verbatim (APPROVED / S_J_Y / 2026-12-21 / original written-authorization reference); attestation 1 checked as directly supported, attestations 2–4 remain unchecked and are closed by transparent substitution; no signature supplied or fabricated; UAT 6/6 pass (`complete`), verification `passed` 18/18 with fresh covered digest, validator 14/14, tests 10/10; documentation drift corrected (stale proposed/open status in DESIGN-SPEC, ACCEPTANCE-GATES, PRIOR-ART-ORIGINALITY-ASSESSMENT, HANDS-ON-REVIEW-LOG, 01-SECURITY, 01-VALIDATION, REQUIREMENTS; file-export exclusion clarified per D-10); `OWNER-APPROVAL-RECORD.md` §2 records Phase 1 closeout commit/push authorization limited to Phase 1; root authority docs untouched (SHA-256 4/4); no Phase 2 or implementation work started.
 
 ### Pending Todos
 
-None executable by the agent. Remaining Phase 1 items are owner decisions recorded in `docs/world-01-emergence/OWNER-APPROVAL-RECORD.md`: D-04 waiver or hands-on session, D-05 corrections review, §5.2 candidate-set selection, §15.6 rubric approval, and the section-3 final sign-off.
+None executable by the agent. Owner-authorized Phase 1 closeout is complete (docs synchronized, UAT/verification/security/validation records updated, checks run, commits and non-force push to `origin/main`). Any Phase 2 planning/implementation, build-tooling choice, dependency installation, deployment or root-authority-document modification requires separate explicit owner authorization.
 
 ### Blockers/Concerns
 
-- Phase 1 execution is complete; **phase completion is gated on owner sign-off** in `OWNER-APPROVAL-RECORD.md` (design stays PROPOSED — NOT APPROVED until then).
-- Phase 1: Emergence mechanic originality assessment vs prior art is unresolved before design approval (root `DECISIONS.md` unresolved item); no unprecedented-mechanic claims allowed.
+- Phase 1 is complete (closed 2026-12-22). No implementation exists; Phase 2 (Platform Foundation & MOTIF Shell) is ready to plan only and requires explicit owner authorization.
+- Root `DECISIONS.md:33` still lists the originality assessment as unresolved because root authority documents were intentionally left unchanged (SHA-256 baseline 4/4); Phase 1 closure rests on D-05/D-17 and the owner-accepted delegated review, and no unprecedented-mechanic claims are permitted.
 - Build tooling choice (separate from the approved app stack) requires owner approval before scaffolding; `ENVIRONMENT.md` dev pins are verified baseline, not approval.
 - Hosting/deployment target and pipeline implementation await real application requirements and owner approval.
 - Repository governance (branch protection, review requirements, CI policy, contribution guidelines, issue/PR templates, vulnerability reporting, release management, maintainer responsibilities) is unconfigured and needs owner approval.
 - Mobile/agent-count performance is unbenchmarked on real hardware; no mobile-performance or agent-count claim before a real-device benchmark.
-- Provisional research is not approved; only an owner-approved World 01 design specification can promote it.
+- Deferred/provisional details remain unapproved: ~3-kind cap, exact challenge count, matrix/Neutral semantics, storage/replay mechanisms, four §12.2 numeric thresholds, file export/sharing, Worlds 02–05 mechanics; D-04 limitation exception is not a completed hands-on review; qualifications from the delegated review remain (tick-level trajectory verification required at implementation, S/C/U is a heuristic, no runtime/security/performance proof, no novelty guarantee).
 
 ## Deferred Items
 
@@ -110,6 +121,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-12-20T10:05:00.000Z
-Stopped at: Phase 01 execution complete — all 5 plans executed, validation re-verified, closeout committed; awaiting owner sign-off
-Resume file: None — the next action is an owner decision (OWNER-APPROVAL-RECORD.md section 3), not plan execution
+Last session: 2026-12-22
+Stopped at: Phase 1 complete and closed 2026-12-22; ready to plan Phase 2 only with explicit owner authorization
+Resume file: None — Phase 1 closeout finished; Phase 2 has not started and requires an owner decision/assignment
