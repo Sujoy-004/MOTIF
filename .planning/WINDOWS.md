@@ -1,10 +1,10 @@
 ---
 schema_version: 1
-open_count: 1
-waived_count: 0
+open_count: 0
+waived_count: 1
 fixed_count: 0
 total_count: 1
-last_updated: 2026-12-20T06:57:03.823Z
+last_updated: 2026-12-21T03:54:55.551Z
 ---
 
 # Broken Windows Ledger
@@ -15,7 +15,7 @@ last_updated: 2026-12-20T06:57:03.823Z
 
 | id | phase | kind | file | line | description | status | reason | recorded_at | resolved_at |
 |----|-------|------|------|------|-------------|--------|--------|-------------|-------------|
-| 1 | 01 | stub | HANDS-ON-REVIEW-LOG.md |  | Hands-on observation fields T1-T11/H1-H6 and L-01..L-04 owner-decision cells are intentionally blank pending an owner-authorized session; D-04 gate incomplete | open |  | 2026-12-20T06:57:03.823Z |  |
+| 1 | 01 | stub | HANDS-ON-REVIEW-LOG.md |  | Partial owner-observed evidence recorded 2026-12-21 (Tidepool T1–T4; hunar4321 2D demo + source inspection); remaining Tidepool T5–T11 and hunar4321 3D/controls NOT performed; D-04 limitation exception resolved 2026-12-21 — L-01..L-06 accepted by owner as explicit exception; OWNER-APPROVAL-RECORD row 15 set Approved with owner initials S_J_Y and date 2026-12-21 (not a completed hands-on review) | waived | Owner decision recorded 2026-12-21: explicit acceptance of D-04 limitations L-01..L-06 as an exception rather than completing remaining hands-on tests; remaining Tidepool T5-T11 and hunar4321 3D/controls NOT performed; formal OWNER-APPROVAL-RECORD row 15 set Approved for the limitation exception with owner initials S_J_Y and date 2026-12-21 (not a completed hands-on review). Tests not claimed complete. | 2026-12-20T06:57:03.823Z | 2026-12-21T03:54:55.551Z |
 
 ````json
 [
@@ -25,11 +25,11 @@ last_updated: 2026-12-20T06:57:03.823Z
     "phase": "01",
     "file": "HANDS-ON-REVIEW-LOG.md",
     "line": null,
-    "description": "Hands-on observation fields T1-T11/H1-H6 and L-01..L-04 owner-decision cells are intentionally blank pending an owner-authorized session; D-04 gate incomplete",
-    "status": "open",
-    "reason": "",
+    "description": "Partial owner-observed evidence recorded 2026-12-21 (Tidepool T1–T4; hunar4321 2D demo + source inspection); remaining Tidepool T5–T11 and hunar4321 3D/controls NOT performed; D-04 limitation exception resolved 2026-12-21 — L-01..L-06 accepted by owner as explicit exception; OWNER-APPROVAL-RECORD row 15 set Approved with owner initials S_J_Y and date 2026-12-21 (not a completed hands-on review)",
+    "status": "waived",
+    "reason": "Owner decision recorded 2026-12-21: explicit acceptance of D-04 limitations L-01..L-06 as an exception rather than completing remaining hands-on tests; remaining Tidepool T5-T11 and hunar4321 3D/controls NOT performed; OWNER-APPROVAL-RECORD row 15 set Approved for the limitation exception with owner initials S_J_Y and date 2026-12-21 (not a completed hands-on review). Tests not claimed complete.",
     "recorded_at": "2026-12-20T06:57:03.823Z",
-    "resolved_at": null,
+    "resolved_at": "2026-12-21T03:54:55.551Z",
     "milestone": null
   }
 ]
