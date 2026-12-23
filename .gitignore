@@ -28,6 +28,10 @@ __pycache__/
 .mypy_cache/
 .ruff_cache/
 
+# Generated test output
+test-results/
+playwright-report/
+
 # Local editor and operating-system files
 .vscode/
 .idea/
