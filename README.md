@@ -53,13 +53,52 @@ The technology constraints are documented in [PROJECT.md](PROJECT.md). Alternati
 
 ## Development Status
 
-**Current stage: research, project definition, and design preparation.**
+**Current stage: first playable EMERGENCE prototype (Phase 2), local only.**
 
-The application implementation has not started. There is currently no playable build or published game.
+The repository now contains a working browser prototype: the MOTIF five-world shell and a playable EMERGENCE sandbox. It is not a published game, and Worlds 02–05 remain Coming Soon.
 
-The repository contains project documentation, research material, development-environment records, and agent tooling configuration.
+The prototype is a foundation slice, not a finished game: numeric simulation parameters are provisional, and it is not production-ready, scientifically validated, balanced or complete. See the [Development setup](#development-setup-windows-first) section for how to run it.
 
-The immediate priority is to review and synthesize the existing EMERGENCE research into an approved World 01 design/spec before beginning implementation.
+## Development setup (Windows-first)
+
+The verified development environment is Windows with PowerShell. Prerequisites:
+
+- **Node.js v26.14.0 LTS** and **npm 11.21.3** (the verified baseline; see [ENVIRONMENT.md](ENVIRONMENT.md)).
+- **Chromium via Playwright** for the smoke tests (`npx.cmd playwright install chromium`; already present in the verified environment).
+- Use `npm.cmd` and `npx.cmd` in PowerShell: the execution policy blocks `npm.ps1`/`npx.ps1`.
+
+### Installation
+
+From the repository root:
+
+```powershell
+npm.cmd ci --offline --ignore-scripts
+```
+
+This installs the exact pinned dependencies from `package-lock.json` without running package scripts. The offline form requires the previously verified local npm cache and package manifest; without a primed cache use `npm.cmd ci --ignore-scripts` instead.
+
+### Commands
+
+| Command | Purpose |
+|---|---|
+| `npm.cmd run dev` | Start the Vite dev server at `http://127.0.0.1:5173` |
+| `npm.cmd run typecheck` | TypeScript check (`tsc --noEmit`) |
+| `npm.cmd run test:unit` | Simulation unit tests via Node's native test runner |
+| `npm.cmd run build` | Type-check and build the static production bundle |
+| `npm.cmd run preview` | Serve the production build at `http://127.0.0.1:4173` |
+| `npm.cmd run test:smoke` | Build, then run the Playwright smoke/acceptance suite |
+
+### Using the prototype
+
+1. Launch MOTIF locally with `npm.cmd run dev` and open `http://127.0.0.1:5173`.
+2. On the five-world screen, activate **Enter EMERGENCE** (World 01 is the only active world).
+3. Press **Start** to run the default Chase/Flee experiment and **Pause** to freeze it.
+4. Edit any cell of the 3×3 relationship matrix with the native selectors (rows act on columns; every cell, including same-kind diagonals, is editable). Rules apply from the next tick.
+5. Choose a kind and press **Add 5** to add entities, or arm **Place** / **Remove** and click the simulation floor. The viewport is keyboard-operable: arrow keys move the reticle, Enter/Space applies the active tool, Home recentres and Escape disarms it.
+6. Press **Step 1 tick** while paused to advance exactly one fixed tick.
+7. Press **Reset** to return the current experiment to its starting snapshot at tick 0 (the edited matrix is preserved).
+
+Development and production-preview builds use different Content-Security-Policy headers (development allows Vite's inline HMR preamble; the production build is strict and also carries the policy as a `<meta>` tag). The app makes no external requests and stores no data. There is no CI pipeline in this phase.
 
 ## Project Documentation
 
