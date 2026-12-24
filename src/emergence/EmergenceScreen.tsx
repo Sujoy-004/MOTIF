@@ -10,7 +10,8 @@
 //   <main> viewport + readout + controls + matrix + legend + prototype note
 //
 import { Component, useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
-import { Canvas, type ThreeEvent } from '@react-three/fiber';
+import { Canvas, useFrame, useThree, type ThreeEvent } from '@react-three/fiber';
+import type { Mesh as ThreeMesh } from 'three';
 import {
 	ExperimentEngine,
 	type KindId,
@@ -85,36 +86,94 @@ function KindGlyph({ kind }: { kind: KindId }) {
 	);
 }
 
+// Keeps the whole arena framed at both wide desktop and narrow mobile viewports.
+function CameraRig() {
+	const { camera, size } = useThree();
+	useEffect(() => {
+		const fov = 48;
+		const tanV = Math.tan((fov * Math.PI) / 360);
+		const aspect = size.width / Math.max(1, size.height);
+		const tanH = tanV * aspect;
+		// Frame the 16x16 arena with ~12% margin at any viewport aspect ratio.
+		const distance = Math.max(8.2 / (0.96 * tanV), 10.5 / (0.88 * tanH));
+		const elevation = (40 * Math.PI) / 180;
+		camera.position.set(0, Math.sin(elevation) * distance, Math.cos(elevation) * distance);
+		if ('fov' in camera) {
+			(camera as { fov: number; updateProjectionMatrix: () => void }).fov = fov;
+			(camera as { fov: number; updateProjectionMatrix: () => void }).updateProjectionMatrix();
+		}
+		camera.lookAt(0, 0, 0);
+	}, [camera, size.width, size.height]);
+	return null;
+}
+
 // R3F entity mesh: distinct geometry per kind, colour only as a secondary cue.
+// A short ground-level cue bar trails each moving entity along its actual
+// frame-to-frame displacement (visual feedback only; never affects physics).
 function EntityMesh({ entity }: { entity: EntityView }) {
-	const position: [number, number, number] = [entity.x, 0, entity.z];
-	if (entity.kind === 'seeking') {
-		return (
-			<mesh position={position} name="entity-seeking">
-				<octahedronGeometry args={[0.28]} />
-				<meshStandardMaterial color="#6FA8FF" flatShading roughness={0.35} metalness={0.1} />
-			</mesh>
-		);
-	}
-	if (entity.kind === 'fleeing') {
-		return (
-			<mesh position={position} name="entity-fleeing">
-				<tetrahedronGeometry args={[0.3]} />
-				<meshStandardMaterial
-					color="#F0A93B"
-					emissive="#F0A93B"
-					emissiveIntensity={0.25}
-					roughness={0.25}
-					metalness={0.4}
-				/>
-			</mesh>
-		);
-	}
-	return (
-		<mesh position={position} name="entity-neutral">
-			<torusGeometry args={[0.24, 0.08, 8, 16]} />
-			<meshStandardMaterial color="#A9B6C2" roughness={0.5} metalness={0.6} />
+	const cueRef = useRef<ThreeMesh>(null);
+	const previous = useRef<[number, number]>([entity.x, entity.z]);
+	useFrame(() => {
+		const cue = cueRef.current;
+		if (!cue) return;
+		const dx = entity.x - previous.current[0];
+		const dz = entity.z - previous.current[1];
+		previous.current = [entity.x, entity.z];
+		const distance = Math.hypot(dx, dz);
+		if (distance < 0.0005) {
+			cue.visible = false;
+			return;
+		}
+		cue.visible = true;
+		cue.position.set(entity.x - dx * 2.5, 0.05, entity.z - dz * 2.5);
+		cue.rotation.set(-Math.PI / 2, 0, -Math.atan2(dz, dx));
+		cue.scale.set(Math.min(1.8, 0.5 + distance * 10), 1, 1);
+	});
+	const position: [number, number, number] = [entity.x, 0.46, entity.z];
+	const cueColor = entity.kind === 'seeking' ? '#6FA8FF' : entity.kind === 'fleeing' ? '#F0A93B' : '#A9B6C2';
+	const body = entity.kind === 'seeking' ? (
+		<mesh position={position} name="entity-seeking">
+			<octahedronGeometry args={[0.46]} />
+			<meshStandardMaterial
+				color="#6FA8FF"
+				emissive="#1E3F7A"
+				emissiveIntensity={0.18}
+				flatShading
+				roughness={0.28}
+				metalness={0.18}
+			/>
 		</mesh>
+	) : entity.kind === 'fleeing' ? (
+		<mesh position={position} name="entity-fleeing">
+			<tetrahedronGeometry args={[0.5]} />
+			<meshStandardMaterial
+				color="#F0A93B"
+				emissive="#8A4E0B"
+				emissiveIntensity={0.22}
+				roughness={0.24}
+				metalness={0.45}
+			/>
+		</mesh>
+	) : (
+		<mesh position={position} name="entity-neutral">
+			<torusGeometry args={[0.38, 0.12, 10, 24]} />
+			<meshStandardMaterial
+				color="#A9B6C2"
+				emissive="#2B3640"
+				emissiveIntensity={0.12}
+				roughness={0.42}
+				metalness={0.58}
+			/>
+		</mesh>
+	);
+	return (
+		<group>
+			{body}
+			<mesh ref={cueRef} name={`cue-${entity.id}`} position={[entity.x, 0.05, entity.z]} visible={false}>
+				<planeGeometry args={[0.55, 0.045]} />
+				<meshBasicMaterial color={cueColor} transparent opacity={0.34} depthWrite={false} />
+			</mesh>
+		</group>
 	);
 }
 
@@ -193,6 +252,7 @@ export default function EmergenceScreen({ onReturn }: { onReturn: () => void }) 
 	const [reducedMotion, setReducedMotion] = useState(
 		() => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
 	);
+	const [mobileView, setMobileView] = useState<'stage' | 'rules' | 'tools'>('stage');
 
 	const headingRef = useRef<HTMLHeadingElement>(null);
 	const toolGroupRef = useRef<HTMLDivElement>(null);
@@ -397,7 +457,94 @@ export default function EmergenceScreen({ onReturn }: { onReturn: () => void }) 
 				</span>
 			</header>
 
-			<main className="emergence-main">
+			<main className="emergence-main" data-mobile-view={mobileView}>
+				<nav className="mobile-view-nav" aria-label="Mobile views">
+					{(['stage', 'rules', 'tools'] as const).map(target => (
+						<button
+							key={target}
+							className="mobile-view-tab"
+							data-view-tab={target}
+							type="button"
+							aria-pressed={mobileView === target}
+							onClick={() => setMobileView(target)}
+						>
+							{target.charAt(0).toUpperCase() + target.slice(1)}
+						</button>
+					))}
+				</nav>
+				<section className="readout-section" aria-labelledby="readout-heading">
+					<h2 id="readout-heading">Readout</h2>
+					<div className="readout">
+						<dl>
+							<div className="readout-item readout-state">
+								<dt>Status</dt>
+								<dd>{paused ? 'Paused' : 'Running'}</dd>
+							</div>
+							<div className="readout-item readout-tick">
+								<dt>Tick</dt>
+								<dd data-testid="tick"><span data-testid="readout-tick">{tick}</span></dd>
+							</div>
+							<div className="readout-item readout-entities">
+								<dt>Entities total</dt>
+								<dd data-testid="entities"><span data-testid="readout-entities">{entities.length}</span></dd>
+							</div>
+							<div className="readout-item readout-kinds">
+								<dt>By kind</dt>
+								<dd>
+									<div className="kind-chips" data-testid="kind-counts">
+										<span className="kind-chip seeking"><KindGlyph kind="seeking" /> {counts.seeking} Seeking</span>
+										<span className="kind-chip fleeing"><KindGlyph kind="fleeing" /> {counts.fleeing} Fleeing</span>
+										<span className="kind-chip neutral"><KindGlyph kind="neutral" /> {counts.neutral} Neutral</span>
+									</div>
+								</dd>
+							</div>
+							<div className="readout-item readout-metric">
+								<dt>Seek–Flee separation</dt>
+								<dd>
+									<span data-testid="metric">
+										<span data-testid="readout-separation">
+											{separation === null ? '—' : separation.toFixed(6)}
+										</span>
+									</span>
+									<small>mean nearest Seek–Flee distance</small>
+								</dd>
+							</div>
+							<div className="readout-item readout-seed">
+								<dt>Seed</dt>
+								<dd>{DEFAULT_SEED}</dd>
+							</div>
+						</dl>
+					</div>
+				</section>
+				<div className="emergence-stage">
+				<div className="transport-bar" role="group" aria-label="Simulation transport">
+					<button
+						className="control-button"
+						data-testid="btn-start-pause"
+						onClick={handleStartPause}
+						disabled={webglFailed}
+						aria-label={paused ? 'Start simulation' : 'Pause simulation'}
+					>
+						{paused ? 'Start' : 'Pause'}
+					</button>
+					<button
+						className="control-button"
+						data-testid="btn-reset"
+						onClick={handleReset}
+						aria-label="Reset experiment to starting configuration"
+					>
+						Reset
+					</button>
+					<button
+						className="control-button"
+						data-testid="btn-step"
+						onClick={handleStep}
+						disabled={!paused}
+						aria-label="Step one tick"
+					>
+						Step 1 tick
+					</button>
+				</div>
 				<section className="viewport-section" aria-labelledby="simulation-heading">
 					<h2 id="simulation-heading" className="label">Simulation</h2>
 					<p className="preset-label">Preset: Chase / Flee</p>
@@ -422,7 +569,7 @@ export default function EmergenceScreen({ onReturn }: { onReturn: () => void }) 
 						<CanvasErrorBoundary onError={() => setWebglFailed(true)} fallback={<WebGLFallback />}>
 							<Canvas
 								className="sim-canvas"
-								camera={{ position: [0, 18, 16], fov: 55, near: 0.1, far: 100 }}
+								camera={{ position: [0, 14, 16], fov: 45, near: 0.1, far: 100 }}
 								onCreated={({ scene, camera }) => {
 									camera.lookAt(0, 0, 0);
 									camera.updateProjectionMatrix();
@@ -433,9 +580,12 @@ export default function EmergenceScreen({ onReturn }: { onReturn: () => void }) 
 								}}
 								fallback={<WebGLFallback />}
 							>
-								<ambientLight intensity={0.6} />
-								<directionalLight intensity={1.1} position={[10, 12, 10]} />
-								<gridHelper args={[16, 16, '#1C262E', '#162027']} />
+								<color attach="background" args={['#080B0E']} />
+								<CameraRig />
+								<ambientLight intensity={0.5} />
+								<directionalLight intensity={1.35} position={[12, 16, 8]} />
+								<directionalLight intensity={0.35} position={[-10, 8, -6]} />
+								<gridHelper args={[16, 16, '#2B3B47', '#1E2A33']} />
 								<mesh
 									name="simulation-floor"
 									rotation={[-Math.PI / 2, 0, 0]}
@@ -443,8 +593,22 @@ export default function EmergenceScreen({ onReturn }: { onReturn: () => void }) 
 									onPointerDown={handleFloorPointer}
 								>
 									<planeGeometry args={[16, 16]} />
-									<meshStandardMaterial color="#0B0F13" />
+									<meshStandardMaterial color="#101820" roughness={0.85} metalness={0.08} />
 								</mesh>
+								{/* Arena boundary frame — spatial reference, no glow */}
+								{(
+									[
+										['boundary-n', 0, 8, 16.08, 0.06],
+										['boundary-s', 0, -8, 16.08, 0.06],
+										['boundary-e', 8, 0, 0.06, 16.08],
+										['boundary-w', -8, 0, 0.06, 16.08],
+									] as const
+								).map(([name, x, z, w, d]) => (
+									<mesh key={name} name={name} position={[x, 0.01, z]}>
+										<boxGeometry args={[w, 0.04, d]} />
+										<meshStandardMaterial color="#3A5261" roughness={0.5} metalness={0.3} />
+									</mesh>
+								))}
 								{entities.map(entity => (
 									<EntityMesh key={entity.id} entity={entity} />
 								))}
@@ -461,71 +625,29 @@ export default function EmergenceScreen({ onReturn }: { onReturn: () => void }) 
 						<p className="reduced-motion-note">Reduced motion is on: your system setting is being honoured.</p>
 					)}
 				</section>
+					<section className="legend" aria-labelledby="legend-heading">
+						<h2 id="legend-heading">Legend</h2>
+						<h3>Entity kinds</h3>
+						<ul className="legend-kinds">
+							{KINDS.map(kind => (
+								<li key={kind} className="legend-kind">
+									<span className={`legend-swatch ${kind}`}><KindGlyph kind={kind} /></span>
+									{KIND_LABELS[kind]} · {SHAPE_NAMES[kind]}
+								</li>
+							))}
+						</ul>
+						<h3>Relationship states</h3>
+						<ul className="legend-states">
+							<li className="legend-state seek">Seek (+) moves toward the target kind</li>
+							<li className="legend-state flee">Flee (−) moves away from the target kind</li>
+							<li className="legend-state neutral">Neutral (·) no interaction contribution</li>
+						</ul>
+					</section>
+				</div>
 
 				<div className="emergence-rail">
-					<section className="readout-section" aria-labelledby="readout-heading">
-						<h2 id="readout-heading">Readout</h2>
-						<div className="readout">
-							<dl>
-								<dt>Status</dt>
-								<dd>{paused ? 'Paused' : 'Running'}</dd>
-								<dt>Tick</dt>
-								<dd data-testid="tick"><span data-testid="readout-tick">{tick}</span></dd>
-								<dt>Entities total</dt>
-								<dd data-testid="entities"><span data-testid="readout-entities">{entities.length}</span></dd>
-								<dt>By kind</dt>
-								<dd>
-									<div className="kind-chips" data-testid="kind-counts">
-										<span className="kind-chip seeking"><KindGlyph kind="seeking" /> {counts.seeking} Seeking</span>
-										<span className="kind-chip fleeing"><KindGlyph kind="fleeing" /> {counts.fleeing} Fleeing</span>
-										<span className="kind-chip neutral"><KindGlyph kind="neutral" /> {counts.neutral} Neutral</span>
-									</div>
-								</dd>
-								<dt>Seek–Flee separation</dt>
-								<dd>
-									<span data-testid="metric">
-										<span data-testid="readout-separation">
-											{separation === null ? '—' : separation.toFixed(6)}
-										</span>
-									</span>{' '}
-									<small>mean nearest distance between a Seeking and a Fleeing entity (null if either kind absent)</small>
-								</dd>
-								<dt>Seed</dt>
-								<dd>{DEFAULT_SEED}</dd>
-							</dl>
-						</div>
-					</section>
-
 					<section className="experiment-controls" aria-labelledby="controls-heading">
 						<h2 id="controls-heading">Experiment</h2>
-						<div className="controls-panel">
-							<button
-								className="control-button"
-								data-testid="btn-start-pause"
-								onClick={handleStartPause}
-								disabled={webglFailed}
-								aria-label={paused ? 'Start simulation' : 'Pause simulation'}
-							>
-								{paused ? 'Start' : 'Pause'}
-							</button>
-							<button
-								className="control-button"
-								data-testid="btn-reset"
-								onClick={handleReset}
-								aria-label="Reset experiment to starting configuration"
-							>
-								Reset
-							</button>
-							<button
-								className="control-button"
-								data-testid="btn-step"
-								onClick={handleStep}
-								disabled={!paused}
-								aria-label="Step one tick"
-							>
-								Step 1 tick
-							</button>
-						</div>
 						<fieldset className="kind-picker">
 							<legend>Kind to place</legend>
 							{KINDS.map(kind => (
@@ -592,26 +714,6 @@ export default function EmergenceScreen({ onReturn }: { onReturn: () => void }) 
 						</div>
 						{rulesNote && <p className="rules-note">{rulesNote}</p>}
 					</section>
-
-					<section className="legend" aria-labelledby="legend-heading">
-						<h2 id="legend-heading">Legend</h2>
-						<h3>Entity kinds</h3>
-						<ul className="legend-kinds">
-							{KINDS.map(kind => (
-								<li key={kind} className="legend-kind">
-									<span className={`legend-swatch ${kind}`}><KindGlyph kind={kind} /></span>
-									{KIND_LABELS[kind]} · {SHAPE_NAMES[kind]}
-								</li>
-							))}
-						</ul>
-						<h3>Relationship states</h3>
-						<ul className="legend-states">
-							<li className="legend-state seek">Seek (+) moves toward the target kind</li>
-							<li className="legend-state flee">Flee (−) moves away from the target kind</li>
-							<li className="legend-state neutral">Neutral (·) no interaction contribution</li>
-						</ul>
-					</section>
-
 				</div>
 
 				<section className="proto-disclaimer" aria-labelledby="proto-heading">

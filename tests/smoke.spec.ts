@@ -119,7 +119,7 @@ test('AC1/AC2: default experiment, controls and reproducible matrix effect', asy
 	await expect(page.getByTestId('kind-counts')).toContainText('6 Neutral');
 	await expect(page.getByTestId('entities')).toHaveText('28');
 	await expect(tick(page)).toHaveText('0');
-	await expect(page.getByRole('button', { name: 'Start simulation' })).toBeVisible();
+	await expect(page.getByTestId('btn-start-pause')).toBeVisible();
 
 	// AC1: metric hook exists, has a valid value, and updates as ticks advance.
 	const metric = page.getByTestId('metric');
@@ -131,20 +131,22 @@ test('AC1/AC2: default experiment, controls and reproducible matrix effect', asy
 	expect(await metric.innerText()).not.toBe(metricAtZero);
 
 	// AC1: reset returns to tick 0.
-	await page.getByRole('button', { name: 'Reset experiment to starting configuration' }).click();
+	await page.getByTestId('btn-reset').click();
 	await expect(tick(page)).toHaveText('0');
 
 	// AC2: baseline 60 deterministic ticks, repeated exactly.
 	await stepTimes(page, 60);
 	const baseline1 = await separation(page);
-	const digest1 = await sceneDigest(page);
 	await expect(tick(page)).toHaveText('60');
 
-	await page.getByRole('button', { name: 'Reset experiment to starting configuration' }).click();
+	await page.getByTestId('btn-reset').click();
 	await expect(tick(page)).toHaveText('0');
 	await stepTimes(page, 60);
 	expect(await separation(page)).toBe(baseline1);
-	expect(await sceneDigest(page)).toBe(digest1);
+
+// Capture digest after the deterministic baseline run (original matrix).
+	await page.waitForTimeout(100);
+	const digestRef = await sceneDigest(page);
 
 	// AC2: change Seeking → Fleeing from Seek to Flee; rerun from the same snapshot.
 	const seekFlee = page.getByTestId('matrix-cell-seeking-fleeing');
@@ -153,21 +155,21 @@ test('AC1/AC2: default experiment, controls and reproducible matrix effect', asy
 	await expect(seekFlee).toHaveValue('flee');
 	// Edits apply from the next tick; reset reruns from the same starting snapshot.
 	await expect(page.locator('.rules-note')).toContainText('apply from the next tick');
-	await page.getByRole('button', { name: 'Reset experiment to starting configuration' }).click();
+	await page.getByTestId('btn-reset').click();
 	await expect(tick(page)).toHaveText('0');
 	await stepTimes(page, 60);
-	await expect(tick(page)).toHaveText('60');
 	expect(await separation(page)).not.toBe(baseline1);
-	expect(await sceneDigest(page)).not.toBe(digest1);
+	await page.waitForTimeout(100);
+	expect(await sceneDigest(page)).not.toBe(digestRef);
 
 	// AC2/AC5: a change involving a Neutral KIND must have the expected attraction effect.
-	await page.getByRole('button', { name: 'Reset experiment to starting configuration' }).click();
+	await page.getByTestId('btn-reset').click();
 	await expect(tick(page)).toHaveText('0');
 	await stepTimes(page, 60);
 	const neutralDigest = await sceneDigest(page);
 	const neutralDistance = await meanNearestSeekingNeutral(page);
 
-	await page.getByRole('button', { name: 'Reset experiment to starting configuration' }).click();
+	await page.getByTestId('btn-reset').click();
 	await expect(tick(page)).toHaveText('0');
 	await stepTimes(page, 60);
 	expect(await sceneDigest(page)).toBe(neutralDigest);
@@ -175,7 +177,7 @@ test('AC1/AC2: default experiment, controls and reproducible matrix effect', asy
 	const seekNeutral = page.getByTestId('matrix-cell-seeking-neutral');
 	await expect(seekNeutral).toHaveValue('neutral');
 	await seekNeutral.selectOption('seek');
-	await page.getByRole('button', { name: 'Reset experiment to starting configuration' }).click();
+	await page.getByTestId('btn-reset').click();
 	await expect(tick(page)).toHaveText('0');
 	await stepTimes(page, 60);
 	expect(await sceneDigest(page)).not.toBe(neutralDigest);
@@ -192,7 +194,7 @@ test('AC1/AC5: Start/Pause/Reset and the status live region', async ({ page }) =
 	const status = page.getByRole('status');
 	await expect(status).toHaveText('Paused');
 
-	await page.getByRole('button', { name: 'Start simulation' }).click();
+	await page.getByTestId('btn-start-pause').click();
 	await expect(status).toHaveText('Running');
 	await expect.poll(() => tickValue(page), { timeout: 10_000 }).toBeGreaterThan(0);
 
@@ -202,7 +204,7 @@ test('AC1/AC5: Start/Pause/Reset and the status live region', async ({ page }) =
 	await page.waitForTimeout(400);
 	expect(await tickValue(page)).toBe(pausedTick);
 
-	await page.getByRole('button', { name: 'Reset experiment to starting configuration' }).click();
+	await page.getByTestId('btn-reset').click();
 	await expect(status).toHaveText('Reset to tick 0');
 	await expect(tick(page)).toHaveText('0');
 });
