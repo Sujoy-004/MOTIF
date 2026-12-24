@@ -1,11 +1,9 @@
 # MOTIF — development environment (Task 001B, verified 2026-12-15)
 
-This file records the **tested, reusable local baseline** for future MOTIF work.
-It is an environment record, not a project dependency list: the MOTIF workspace
-still contains **no `package.json`, no `node_modules`, no git repository, and
-no build/deploy configuration** (see "What this is NOT"). Product/architecture
-decisions remain in [DECISIONS.md](DECISIONS.md); this file wins only on
-"what is installed and verified on this machine".
+This file records the **tested, reusable local baseline** for MOTIF work.
+It is an environment record and pin reference: product/architecture decisions remain in [DECISIONS.md](DECISIONS.md); this file wins on "what is installed and verified on this machine".
+
+The repository now contains the pinned application manifest (package.json, package-lock.json) and a working Vite/TypeScript/Playwright setup that uses this baseline. Do not upgrade or replace these pins without explicit owner approval.
 
 Worked examples of the baseline live **outside the repo** so the repo stays
 clean:
@@ -98,60 +96,50 @@ was deleted afterwards.
 
 ## How to reuse this cache in a future task
 
-When a future task is authorized to create a real project `package.json`,
-recreate the pinned lockfile offline or online:
+When working in this repository, use the committed manifest pair:
 
 ```powershell
-# 1. Copy the pinned manifest pair from the cache workspace:
-Copy-Item "$env:LOCALAPPDATA\MOTIF\dep-cache\package.json" .
-Copy-Item "$env:LOCALAPPDATA\MOTIF\dep-cache\package-lock.json" .
-
-# 2. Install (offline from cache when the network is unavailable):
-npm.cmd ci --offline --ignore-scripts   # guaranteed cache-only
+npm.cmd ci --offline --ignore-scripts   # guaranteed cache-only (verified baseline)
 npm.cmd ci --ignore-scripts             # normal; cache is consulted first
-
-# 3. Playwright browsers for the pinned version (already downloaded):
-npx.cmd playwright install chromium firefox webkit   # no-op if present
 ```
 
-Dependencies were installed with `--ignore-scripts`: the baseline packages
-need no postinstall scripts (Playwright browsers were fetched separately and
-explicitly). Future tasks needing a package **with** a postinstall script must
-decide that deliberately, not by default.
+For a safe offline reproducibility check without touching the working `node_modules/`, copy `package.json` and `package-lock.json` to a temporary directory outside the repository and run `npm.cmd ci --offline --ignore-scripts` there.
 
-Note the PowerShell execution policy blocks `npm.ps1`; use `npm.cmd` /
-`npx.cmd` / `node.exe` in PowerShell. Do **not** change the execution policy
-for this.
+Playwright browsers for the pinned version (already downloaded in the verified environment):
+
+```powershell
+npx.cmd playwright install chromium
+```
+
+Dependencies were installed with `--ignore-scripts`: the baseline packages need no postinstall scripts (Playwright browsers were fetched separately and explicitly). Future tasks needing a package **with** a postinstall script must decide that deliberately, not by default.
+
+## Windows PowerShell command guidance
+
+- Use `npm.cmd`, `npx.cmd`, and `node.exe` in PowerShell.
+- Do **not** use `npm`/`npx` PowerShell shims if execution policy blocks `npm.ps1`/`npx.ps1`.
+- Do **not** change the machine execution policy for this project.
 
 ## What this is NOT
 
-- No project `package.json`, `package-lock.json`, or `node_modules` exists in
-  the MOTIF workspace. Scaffolding the app is a later, separately authorized
-  task (see [ROADMAP.md](ROADMAP.md) Phase 1).
-- No git repository was initialized, and nothing was committed, pushed, or
-  opened as a PR. GitHub login state on this machine is **capability only**,
-  not authorization (see [AGENTS.md](AGENTS.md)).
-- No CI/CD, hosting, deploy, backend, database, physics library, or extra UI
-  framework was installed. The approved stack remains HTML5 + React + R3F +
-  Three.js only ([DECISIONS.md](DECISIONS.md) D1).
-- No services or background processes were left running; the smoke-test
-  server was stopped after verification.
+- No backend, database, cloud infrastructure, physics library, or extra UI framework was installed. The approved stack remains HTML5 + React + R3F + Three.js only ([DECISIONS.md](DECISIONS.md)).
+- No CI/CD, hosting, deploy, or background service was configured.
+- No secrets, tokens, or credentials are stored in the repository.
+- GitHub login state on a machine is **capability only**, not authorization (see [AGENTS.md](AGENTS.md)).
 
 ## Machine facts (audit baseline, 2026-12-15)
 
-- Windows 11 Home Single Language, build 22621 (Home edition does not support
-  WSL2 — the native Windows toolchain above is the baseline; no Docker/WSL
-  assumption should be made for future tasks).
-- Disk C: 313.98 GB free after installs. npm cache 3.47 GB (verified:
-  `npm cache verify`, 1,843 artifacts). Playwright cache ≈ 2.6 GB including
-  older builds.
-- Already present before this task (reused, not reinstalled): Node, npm,
-  Git 2.56.1.windows.1, GitHub CLI 2.106.1, VS Code 1.149.1, Python 3.13.18,
-  Chrome/Edge/Firefox, and the npm + older Playwright caches.
+- Windows 11 Home Single Language, build 22621 (Home edition does not support WSL2 - the native Windows toolchain above is the baseline; no Docker/WSL assumption should be made for future tasks).
+- npm cache and Playwright browser builds were present/verified in the local environment at the time of Task 001B.
+- Already present before this task (reused, not reinstalled): Node, npm, Git, GitHub CLI, VS Code, Python, Chrome/Edge/Firefox, and existing npm/Playwright caches.
+
+## Known runtime limitations
+
+- WebGL2 software rendering (SwiftShader) is slower than hardware rendering; Playwright smoke runs can take longer under software WebGL.
+- Playwright's Windows WebKit build has no `AudioContext` constructor (known Playwright limitation; MOTIF does not depend on audio).
+- `npm.cmd`/`npx.cmd` must be used in PowerShell due execution-policy blocking of `.ps1` shims.
+- Offline `npm.cmd ci --offline --ignore-scripts` requires the previously verified local npm cache/package state.
 
 ## Open items (not blockers)
 
-1. Optional: update Node v26.14.0 → v26.15.0 (security patch). Needs owner
-   approval before touching the machine toolchain.
-2. License/hosting prior-art research and git-init remain open in
-   [DECISIONS.md](DECISIONS.md) — environment prep does not decide them.
+1. Optional: update Node v26.14.0 -> v26.15.0 (security patch) only with explicit owner approval before touching the machine toolchain.
+2. Deployment/hosting, CI, and repository governance remain owner-approved decisions; not configured.

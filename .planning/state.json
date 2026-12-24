@@ -1,38 +1,38 @@
 {
-  "contract": "1.0.0",
-  "flavor": "core",
-  "milestone": null,
-  "phases": [
-    {
-      "number": "1",
-      "name": "World 01 Design & Originality Approval",
-      "status": "complete"
-    },
-    {
-      "number": "2",
-      "name": "Platform Foundation & MOTIF Shell",
-      "status": "complete"
-    },
-    {
-      "number": "3",
-      "name": "World 01 EMERGENCE Playable Build",
-      "status": "pending"
-    },
-    {
-      "number": "4",
-      "name": "Validation, Browser Compatibility & Security Assurance",
-      "status": "pending"
-    },
-    {
-      "number": "5",
-      "name": "Release Gate & Open-Source Readiness",
-      "status": "pending"
-    }
-  ],
-  "next": {
-    "command": "/gsd-progress --next",
-    "label": "Advance to the next step (plan phase 3)",
-    "reason": "Phase 3 of 5 — needs a plan"
-  },
-  "updated_at": "2026-12-23T10:52:37.066Z"
+    "contract":  "1.0.0",
+    "flavor":  "core",
+    "milestone":  null,
+    "phases":  [
+                   {
+                       "number":  "1",
+                       "name":  "World 01 Design \u0026 Originality Approval",
+                       "status":  "complete"
+                   },
+                   {
+                       "number":  "2",
+                       "name":  "Platform Foundation \u0026 MOTIF Shell",
+                       "status":  "complete"
+                   },
+                   {
+                       "number":  "3",
+                       "name":  "World 01 EMERGENCE Playable Build",
+                       "status":  "pending"
+                   },
+                   {
+                       "number":  "4",
+                       "name":  "Validation, Browser Compatibility \u0026 Security Assurance",
+                       "status":  "pending"
+                   },
+                   {
+                       "number":  "5",
+                       "name":  "Release Gate \u0026 Open-Source Readiness",
+                       "status":  "pending"
+                   }
+               ],
+    "next":  {
+                 "command":  "/gsd-discuss-phase 3",
+                 "label":  "Phase 3 is pending (not started); await owner go-ahead before planning",
+                 "reason":  "Phase 3 of 5 - pending and not started; no planning/implementation authorized"
+             },
+    "updated_at":  "2026-12-24T16:40:19.606Z"
 }
