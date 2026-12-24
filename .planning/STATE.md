@@ -102,18 +102,18 @@ Full locked decisions D1–D12 live in `.planning/PROJECT.md` Key Decisions and 
 
 ### Pending Todos
 
-None executable by the agent. Phase 1 is closed. Phase 2 context is complete and returned for owner final review; no Phase 2 planning, scaffolding, dependency installation, implementation, build/test run, commit/push, deployment or further root-authority-document modification is authorized yet. The owner must explicitly authorize Phase 2 planning/execution separately.
+None executable by the agent. Phase 1 and Phase 2 are complete. Pre-Phase-3 UI/UX modernization is implemented and owner-reviewed. **Phase 3 is pending/not started and requires explicit owner authorization before any planning, scaffolding, implementation, dependency change, commit/push, or deployment.**
 
 ### Blockers/Concerns
 
-- Phase 1 is complete (closed 2026-12-22). No application implementation exists; Phase 2 context gathered (outcome revised: Platform Foundation, MOTIF Shell & First Playable EMERGENCE Prototype) awaits owner final review and explicit authorization before planning or scaffolding.
-- Root `DECISIONS.md` was narrowly updated under explicit owner authorization on 2026-12-22 (D11 build tooling, D12 revised Phase 2 outcome; build-tooling unresolved item marked resolved); `PROJECT.md`, `ROADMAP.md` and `AGENTS.md` remain unchanged. The Phase 1 SHA-256 baseline in `.planning/phases/01-world-01-design-originality-approval/checks/root-docs.sha256.json` is historical and now intentionally differs for `DECISIONS.md` only (left untouched). Root `DECISIONS.md` still lists the originality assessment as unresolved (line 35); Phase 1 closure rests on D-05/D-17 and the owner-accepted delegated review, and no unprecedented-mechanic claims are permitted; further root-doc modification requires separate explicit owner authorization.
-- Build tooling decision is resolved (D11); host toolchain baseline reused from `ENVIRONMENT.md` (PowerShell `npm.cmd`/`npx.cmd`, offline install). No dependency has been installed yet.
-- Phase 2 mechanics decision resolved only for the first playable prototype (directed 3×3 Seek/Flee/Neutral matrix; three kinds; self-interaction excluded; no `Need`/extra kinds/matrix expansion; numeric parameters remain open implementation choices); do not introduce `Need` or treat prototype parameters as locked thresholds. All four §12.2 thresholds remain `TBD - owner approval required`.
+- Phase 3 (World 01 EMERGENCE Playable Build) is pending/not started; no Phase 3 planning or implementation is authorized.
+- A local browser-only Phase 2 prototype exists (approved stack only). It is not production-ready, not scientifically validated, and not balance-complete.
+- Root `DECISIONS.md` remains authoritative; it was narrowly updated under explicit owner authorization on 2026-12-22 (D11/D12). The Phase 1 SHA-256 baseline in `.planning/phases/01-world-01-design-originality-approval/checks/root-docs.sha256.json` is historical and intentionally differs for `DECISIONS.md` only. Root `DECISIONS.md` still lists the originality assessment as unresolved (line 35); Phase 1 closure rests on D-05/D-17 and the owner-accepted delegated review, and no unprecedented-mechanic claims are permitted.
+- Phase 2 mechanics are resolved for the first playable prototype only (directed 3x3 Seek/Flee/Neutral matrix; three kinds; self-interaction excluded; no `Need`/extra kinds/matrix expansion; numeric parameters remain open implementation choices). Do not introduce `Need` or treat prototype parameters as locked thresholds. All four ?12.2 thresholds remain `TBD - owner approval required`.
 - Hosting/deployment target and pipeline implementation await real application requirements and owner approval.
-- Repository governance (branch protection, review requirements, CI policy, contribution guidelines, issue/PR templates, vulnerability reporting, release management, maintainer responsibilities) is unconfigured and needs owner approval; CI is out of Phase 2.
-- Mobile/agent-count performance is unbenchmarked on real hardware; no mobile-performance or agent-count claim before a real-device benchmark.
-- Deferred/provisional details remain unapproved: ~3-kind cap, exact challenge count, storage/replay mechanisms, numeric thresholds, file export/sharing, Worlds 02–05 mechanics; D-04 limitation exception is not a completed hands-on review; qualifications from the delegated review remain (tick-level trajectory verification required at implementation, S/C/U is a heuristic, no runtime/security/performance proof, no novelty guarantee).
+- Repository governance (branch protection, review requirements, CI policy, contribution guidelines, issue/PR templates, vulnerability reporting, release management, maintainer responsibilities) is unconfigured and needs owner approval.
+- Mobile/agent-count/performance compatibility is unbenchmarked on real hardware; no mobile-performance or agent-count claim before a real-device benchmark.
+- Deferred/provisional details remain unapproved: ~3-kind cap, exact challenge count, storage/replay mechanisms, numeric thresholds, file export/sharing, Worlds 02-05 mechanics; D-04 limitation exception is not a completed hands-on review; delegated-review qualifications remain (tick-level trajectory verification required at implementation, S/C/U is a heuristic, no runtime/security/performance proof, no novelty guarantee).
 
 ## Deferred Items
 
@@ -125,6 +125,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-12-22
-Stopped at: Phase 2 complete; pre-Phase-3 UI modernization baseline recorded; Phase 3 pending (not started)
-Resume file: .planning/phases/02-platform-foundation-motif-shell/02-CONTEXT.md
+Last session: 2026-12-24
+Stopped at: Phase 2 complete; pre-Phase-3 UI modernization baseline implemented and owner-reviewed; repository cleanup/release reconciled
+Resume file: HANDOVER.md (current project handover). For Phase 3 boundary: Phase 3 is pending/not started and requires explicit owner authorization before planning or implementation. Historical Phase 2 context: .planning/phases/02-platform-foundation-motif-shell/02-CONTEXT.md.
