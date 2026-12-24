@@ -1,0 +1,4 @@
+interface:
+  display_name: "Three.js React"
+  short_description: "Three.js and React Three Fiber development and QA"
+  default_prompt: "Use $threejs-react to implement and verify this Three.js or React Three Fiber change."
