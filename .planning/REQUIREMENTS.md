@@ -11,7 +11,8 @@
 
 - [ ] **REQ-product-identity**: MOTIF is a browser-based interactive 3D experimental game platform. Core philosophy: "Create systems. Experiment with possibilities. Discover outcomes you never explicitly designed." Experimentation, discovery, creativity and replayability are the product. Approachable to ordinary players; interesting to developers, designers and technically curious contributors; not a conventional browser arcade game. Distribution is open source under the MIT License (see LICENSE). *(Acceptance: absent in source.)*
 - [ ] **REQ-five-worlds-sequential**: One cohesive platform and repository (not five separate apps) presents five playable world categories on a main MOTIF screen: 01 EMERGENCE (active — the only approved implementation target), 02 SPATIAL, 03 ENVIRONMENT, 04 TOPOLOGY, 05 CONTROL. Unreleased worlds may show as unavailable / coming soon. Worlds 02–05 are research directions only and are not designed or implemented until World 01 passes its gates. **Acceptance:** Worlds 02–05 are not designed or implemented until World 01 passes its gates; unreleased worlds may show as unavailable / coming soon on the main screen.
-- [ ] **REQ-world01-emergence**: World 01 EMERGENCE: players construct systems from simple components and behavioural rules; components interact autonomously and may produce complex, surprising collective behaviour. "The player creates the conditions; the simulation produces the outcome." *(Acceptance: absent in source.)* **Phase 2 note (2026-12-22):** Phase 2 delivers a first playable EMERGENCE prototype vertical slice (Free Experiment sandbox subset: three kinds and editable directed 3×3 relationship matrix, populate/modify, start/pause/reset, observe rule-driven behaviour, change a rule and rerun, basic same-build/seed/input determinism where required by Phase 1 D-12); the full approved-design build remains Phase 3.
+- [ ] **REQ-world01-emergence**: World 01 EMERGENCE: players construct systems from simple components and behavioural rules; components interact autonomously and may produce complex, surprising collective behaviour. "The player creates the conditions; the simulation produces the outcome." *(Acceptance: absent in source.)* **Phase 2 prototype (complete, 2026-12-24):** delivered a first playable EMERGENCE vertical slice (Free Experiment sandbox subset: three kinds and editable directed 3x3 relationship matrix, populate/modify, start/pause/reset, observe rule-driven behaviour, change a rule and rerun, basic same-build/seed/input determinism where required by Phase 1 D-12). **Deferred to Phase 3:** full owner-approved World 01 playable build beyond this slice, remaining approved design-spec interactions/modes/balance/polish, and any Phase 3-scoped acceptance gates.
+
 
 ### Technology & Delivery
 
@@ -47,26 +48,27 @@ Explicitly excluded. Documented to prevent scope creep.
 | Desktop client install | D3: browser-only delivery |
 | Multiplayer, leaderboards, cloud accounts, cross-device sync | Not in initial scope; requires new infrastructure + security review |
 | Deferred / provisional World 01 details: ~3 object-kind cap, exact challenge count, matrix/Neutral semantics, storage/replay mechanisms, numeric thresholds; plus excluded worlds and sharing/export | The C5+C2 direction, Free Experiment/Challenges direction, resilience exclusion, Candidate A kind-set selection and scoped first-release package were approved per item on 2026-12-21 (D-01, D-02, D-06, D-07, D-08, D-11; `docs/world-01-emergence/OWNER-APPROVAL-RECORD.md`). The listed details remain provisional/deferred or excluded (D-10, D-16); no numeric threshold is approved. The 2026-12-22 Phase 2 mechanics decision resolves directed 3×3 matrix semantics (Seek/Flee/Neutral) for the Phase 2 prototype only; numeric parameters remain open and `Need` is excluded (`02-CONTEXT.md`) |
-| Phase 2 prototype exclusions: full Challenges mode, sophisticated progression, multiplayer, accounts, online features, cloud storage, advanced persistence, `Need` relationship state, extra kinds/matrix expansion, Worlds 02–05 | Phase 2 outcome revised 2026-12-22 to a small first playable EMERGENCE prototype (`02-CONTEXT.md`); those items remain deferred/gated |
+| Phase 2 prototype exclusions: full Challenges mode, sophisticated progression, multiplayer, accounts, online features, cloud storage, advanced persistence, `Need` relationship state, extra kinds/matrix expansion, Worlds 02-05 | Phase 2 outcome revised 2026-12-22 to a small first playable EMERGENCE prototype (`02-CONTEXT.md`); Phase 2 is complete and these items remain deferred/gated (not Phase 3-started) || Phase 2 prototype exclusions: full Challenges mode, sophisticated progression, multiplayer, accounts, online features, cloud storage, advanced persistence, `Need` relationship state, extra kinds/matrix expansion, Worlds 02–05 | Phase 2 outcome revised 2026-12-22 to a small first playable EMERGENCE prototype (`02-CONTEXT.md`); those items remain deferred/gated |
 | Unprecedented-mechanic claims without prior-art evidence | Root PROJECT.md § Originality; PRIOR_ART_REGISTER.md bans |
-| Unapproved hosting/deployment choices, repository governance | Root DECISIONS.md unresolved items; each requires explicit owner approval. Build tooling was approved 2026-12-22 (D11); Phase 2 planning/scaffolding/implementation remain unauthorized |
+| Unapproved hosting/deployment choices, repository governance | Root DECISIONS.md unresolved items; each requires explicit owner approval. Build tooling approved 2026-12-22 (D11). Phase 3 planning/implementation remains unauthorized until explicit owner approval |
+
 
 ## Traceability
 
-Which phases cover which requirements. Updated during roadmap creation.
+Which phases cover which requirements. Updated during roadmap creation and reconciled after Phase 2 closure.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| REQ-originality-prior-art | Phase 1 | Complete — D-17 APPROVED 2026-12-21; Phase 1 closed 2026-12-22 via owner-accepted delegated technical review |
-| REQ-owner-authority | Phase 1 | Complete — D-17 APPROVED 2026-12-21; Phase 1 closed 2026-12-22 via owner-accepted delegated technical review |
-| REQ-product-identity | Phase 2 | Pending |
-| REQ-five-worlds-sequential | Phase 2 | Pending |
-| REQ-approved-stack | Phase 2 | Pending |
-| REQ-working-principles | Phase 2 | Pending |
-| REQ-world01-emergence | Phase 2 (first playable prototype) + Phase 3 (full build) | Pending |
-| REQ-browser-delivery-compatibility | Phase 4 | Pending |
-| REQ-security-assurance | Phase 4 | Pending |
-| REQ-open-source-contributions | Phase 5 | Pending |
+| REQ-originality-prior-art | Phase 1 | Complete ? D-17 APPROVED 2026-12-21; Phase 1 closed 2026-12-22 via owner-accepted delegated technical review |
+| REQ-owner-authority | Phase 1 | Complete ? D-17 APPROVED 2026-12-21; Phase 1 closed 2026-12-22 via owner-accepted delegated technical review |
+| REQ-product-identity | Phase 2 | Complete (prototype baseline) ? browser-only MOTIF identity/shell present in local prototype; ongoing product claims remain bounded by unreleased/non-production status |
+| REQ-five-worlds-sequential | Phase 2 | Complete (prototype baseline) ? five-world shell shows EMERGENCE active and Worlds 02-05 visible/non-interactive Coming Soon; no future-world implementation started |
+| REQ-approved-stack | Phase 2 | Complete (prototype baseline) ? app uses only approved HTML5 + React + R3F + Three.js with approved Vite/TS tooling; no unauthorized runtime deps/services added |
+| REQ-working-principles | Phase 2 | Complete (prototype baseline) ? scope kept to approved slice, decisions recorded, validation run, no future worlds started; continues as an ongoing principle |
+| REQ-world01-emergence | Phase 2 (first playable prototype) + Phase 3 (full build) | **Partial** ? Phase 2 delivered first playable EMERGENCE prototype slice; larger approved-design build, remaining interactions/modes/polish, and Phase 3 acceptance remain deferred to Phase 3 (not started) |
+| REQ-browser-delivery-compatibility | Phase 4 | Deferred ? browser-only prototype exists, but real-device/browser compatibility validation and any compatibility claim remain Phase 4 work |
+| REQ-security-assurance | Phase 4 | Deferred ? baseline CSP/no-secrets/local checks exist, but full release-scope security assurance evidence remains Phase 4 work |
+| REQ-open-source-contributions | Phase 5 | Deferred ? MIT/public repo/review posture exists; governance/release-management controls remain Phase 5 / owner-approval work |
 
 **Coverage:**
 - v1 requirements: 10 total
@@ -75,8 +77,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 **Phase 1 status note (2026-12-22):** `REQ-originality-prior-art` and `REQ-owner-authority` are covered by the Phase 1 plan set. The owner recorded the D-17 §3 decision as **APPROVED** on 2026-12-21 by written authorization and on 2026-12-22 accepted the completed delegated technical review as the Phase 1 administrative closure basis (`docs/world-01-emergence/DELEGATED-TECHNICAL-REVIEW-2026-12-22.md`; outcome: no critical design flaw requiring reversal). Attestation disposition is recorded in `OWNER-APPROVAL-RECORD.md` §3: attestation 1 checked as directly supported by the owner's written statement, attestations 2–4 visibly unchecked and closed by transparent owner-accepted delegated-review substitution; no signature supplied. Phase 1 UAT and verification closed through the GSD workflow on 2026-12-22. Qualifications preserved: D-04 limitation exception is not a completed hands-on review; D-05 conditions and limitations stand; D-16 five corrections and four §12.2 TBD thresholds stand; provisional/deferred details remain deferred; no runtime, security, performance or novelty guarantee is established.
 
-**Phase 2 scope note (2026-12-22):** the owner revised the Phase 2 outcome to **Platform Foundation, MOTIF Shell & First Playable EMERGENCE Prototype** and approved build tooling (Vite 8.4.4 + TypeScript 7.0.2 on exact `ENVIRONMENT.md` pins; `DECISIONS.md` D11/D12). Decisions are recorded in `.planning/phases/02-platform-foundation-motif-shell/02-CONTEXT.md`. Phase 2 delivers a small playable prototype slice of `REQ-world01-emergence` alongside `REQ-product-identity`, `REQ-five-worlds-sequential`, `REQ-approved-stack` and `REQ-working-principles`; full approved-design build remains Phase 3. No Phase 2 planning, scaffolding or implementation authorized or started; Worlds 02–05 remain out of scope; no numeric thresholds approved.
+**Phase 2 scope note (historical context, 2026-12-22; Phase 2 complete 2026-12-24):** the owner revised the Phase 2 outcome to **Platform Foundation, MOTIF Shell & First Playable EMERGENCE Prototype** and approved build tooling (Vite 8.4.4 + TypeScript 7.0.2 on exact `ENVIRONMENT.md` pins; `DECISIONS.md` D11/D12). Decisions were recorded in `.planning/phases/02-platform-foundation-motif-shell/02-CONTEXT.md`. Phase 2 delivered a small playable prototype slice of `REQ-world01-emergence` alongside `REQ-product-identity`, `REQ-five-worlds-sequential`, `REQ-approved-stack` and `REQ-working-principles`; full approved-design build remains Phase 3. The "not authorized/started" statement from 2026-12-22 is historical and no longer current status. Worlds 02-05 remain out of scope; no numeric thresholds approved.
 
----
 *Requirements defined: 2026-12-19*
-*Last updated: 2026-12-22 — Phase 2 context recorded: revised Phase 2 scope to include first playable EMERGENCE prototype; build tooling approved (D11/D12); updated traceability, out-of-scope exclusions and Phase 2 status note*
+*Last updated: 2026-12-24 ? reconciled after Phase 2 completion: traceability distinguishes completed Phase 2 prototype slice from deferred Phase 3/4/5 work; historical 2026-12-22 context preserved*
